@@ -1,0 +1,20 @@
+{
+  "name": "TriNetra — See Every Object in 3D",
+  "short_name": "TriNetra",
+  "description": "Take a photo of any object and see it explained in 3D, in your language.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b18",
+  "theme_color": "#070b18",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
