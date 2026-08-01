@@ -58,6 +58,12 @@ def main():
         print(f"OK: Result screen loaded — detected: {name}")
         page.screenshot(path=r"C:\Users\Rushikesh\trinetra\tests\4_result.png")
 
+        # 4b. AI Vision panel present (photo + optional detection box)
+        page.wait_for_selector(".ai-vision", timeout=10000)
+        page.wait_for_selector(".ai-vision-frame", timeout=10000)
+        print("OK: AI Vision panel present")
+        page.screenshot(path=r"C:\Users\Rushikesh\trinetra\tests\4b_ai_vision.png")
+
         # 5. Check the 3D canvas rendered
         time.sleep(2)
         page.wait_for_selector("canvas", timeout=20000)
@@ -134,6 +140,20 @@ def main():
         counter = page.inner_text(".scan-counter")
         print(f"OK: Scan counter shows: {counter.encode('ascii', 'replace').decode()}")
         page.screenshot(path=r"C:\Users\Rushikesh\trinetra\tests\11_counter.png")
+
+        # 13. Stats screen — click My stats, verify cards + breakdown
+        page.click("text=My stats")
+        page.wait_for_selector(".stats-screen", timeout=10000)
+        page.wait_for_selector(".stat-card", timeout=10000)
+        page.wait_for_selector(".bar-row", timeout=10000)
+        print("OK: Stats screen with breakdown loaded")
+        page.screenshot(path=r"C:\Users\Rushikesh\trinetra\tests\12_stats.png")
+        page.click(".start-btn")  # back to home
+
+        # 14. Live AI button present on home
+        page.wait_for_selector(".live-btn", timeout=10000)
+        print("OK: Live AI button present")
+        page.screenshot(path=r"C:\Users\Rushikesh\trinetra\tests\13_live_btn.png")
 
         browser.close()
 

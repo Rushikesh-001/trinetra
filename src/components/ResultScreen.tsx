@@ -10,6 +10,7 @@ import UsageGuide from './UsageGuide'
 import VoiceNarration from './VoiceNarration'
 import LanguageSelector from './LanguageSelector'
 import Quiz from './Quiz'
+import AIVisionPanel from './AIVisionPanel'
 import { t } from '../core/i18n'
 import type { LanguageCode, ObjectKnowledge, Detection } from '../types'
 // NOTE: import the tiny helper from util, NOT from recognition — that keeps
@@ -122,11 +123,8 @@ export default function ResultScreen({ language, onLanguageChange, knowledge, de
         </div>
       </div>
 
-      {/* Small thumbnail strip showing the analyzed photo */}
-      <div className="thumb-strip">
-        <img src={photoUrl} alt="Original" className="thumb" />
-        <span>{language === 'mr' ? 'तुमचा फोटो' : language === 'hi' ? 'आपका फोटो' : 'Your photo'}</span>
-      </div>
+      {/* AI Vision — the photo with the detection box drawn on it */}
+      <AIVisionPanel photoUrl={photoUrl} detection={detection} label={name} language={language} />
     </div>
   )
 }

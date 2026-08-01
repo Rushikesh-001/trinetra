@@ -4,7 +4,7 @@
  * The landing screen: app branding, feature highlights, sample photos,
  * the start button, scan counter and links to History + "How it works".
  */
-import { Camera, Languages, Sparkles, Box, History, Info, ScanLine } from 'lucide-react'
+import { Camera, Languages, Sparkles, Box, History, Info, ScanLine, BarChart3 } from 'lucide-react'
 import type { LanguageCode } from '../types'
 import LanguageSelector from './LanguageSelector'
 
@@ -15,6 +15,8 @@ interface Props {
   onSample: (url: string, label: string) => void
   onHistory: () => void
   onScience: () => void
+  onLive: () => void
+  onStats: () => void
   scanCount: number
 }
 
@@ -37,7 +39,7 @@ export const SAMPLES = [
   { url: `${BASE}samples/scissors.jpg`, label: 'Scissors', langLabel: { en: 'Scissors', hi: 'कैंची', mr: 'कात्री' } },
 ]
 
-export default function HomeScreen({ language, onLanguageChange, onStart, onSample, onHistory, onScience, scanCount }: Props) {
+export default function HomeScreen({ language, onLanguageChange, onStart, onSample, onHistory, onScience, onLive, onStats, scanCount }: Props) {
   return (
     <div className="home-screen">
       <LanguageSelector value={language} onChange={onLanguageChange} />
@@ -150,6 +152,17 @@ export default function HomeScreen({ language, onLanguageChange, onStart, onSamp
         </span>
       </button>
 
+      <button type="button" className="live-btn" onClick={onLive}>
+        <span className="live-dot" />
+        <span>
+          {language === 'mr'
+            ? 'लाइव्ह AI — थेट कॅमेर्यावर ओळखा'
+            : language === 'hi'
+              ? 'लाइव AI — कैमरे पर तुरंत पहचानें'
+              : 'Live AI — point camera, detect instantly'}
+        </span>
+      </button>
+
       <button type="button" className="history-btn" onClick={onHistory}>
         <History size={18} />
         <span>
@@ -161,6 +174,13 @@ export default function HomeScreen({ language, onLanguageChange, onStart, onSamp
         <Info size={18} />
         <span>
           {language === 'mr' ? 'हे कसे काम करते?' : language === 'hi' ? 'यह कैसे काम करता है?' : 'How it works'}
+        </span>
+      </button>
+
+      <button type="button" className="history-btn" onClick={onStats}>
+        <BarChart3 size={18} />
+        <span>
+          {language === 'mr' ? 'माझी आकडेवारी' : language === 'hi' ? 'मेरे आँकड़े' : 'My stats'}
         </span>
       </button>
 

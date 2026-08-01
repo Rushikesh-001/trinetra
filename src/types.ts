@@ -78,4 +78,4 @@ export interface ScanRecord {
 }
 
 /** The main screens the app can show */
-export type Screen = 'home' | 'camera' | 'analyzing' | 'result' | 'history' | 'science'
+export type Screen = 'home' | 'camera' | 'analyzing' | 'result' | 'history' | 'science' | 'live' | 'stats'

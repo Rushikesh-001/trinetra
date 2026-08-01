@@ -31,6 +31,14 @@ function loadModel(): Promise<cocoSsd.ObjectDetection> {
 }
 
 /**
+ * Start loading the AI model in the background (used by Live Detect so
+ * the first frame analysis is instant). Safe to call anytime.
+ */
+export function preloadModel(): Promise<cocoSsd.ObjectDetection> {
+  return loadModel()
+}
+
+/**
  * Analyze an image and return the objects found in it.
  * @param image  An HTMLImageElement, video frame, or canvas.
  * @returns      Sorted detections (highest confidence first).

@@ -23,6 +23,8 @@ import AnalyzingScreen from './components/AnalyzingScreen'
 import ResultScreen from './components/ResultScreen'
 import HistoryScreen from './components/HistoryScreen'
 import ScienceScreen from './components/ScienceScreen'
+import LiveDetectScreen from './components/LiveDetectScreen'
+import StatsScreen from './components/StatsScreen'
 
 // Warm up TTS voices early so narration is instant later.
 warmUpVoices()
@@ -130,6 +132,16 @@ export default function App() {
     setAnalysisError('')
   }
 
+  const goLive = () => {
+    setScreen('live')
+    setAnalysisError('')
+  }
+
+  const goStats = () => {
+    setScreen('stats')
+    setAnalysisError('')
+  }
+
   /** Load a bundled sample photo and run the same analysis pipeline. */
   const handleSample = (url: string) => {
     const img = new Image()
@@ -165,8 +177,18 @@ export default function App() {
           onSample={handleSample}
           onHistory={goHistory}
           onScience={goScience}
+          onLive={goLive}
+          onStats={goStats}
           scanCount={count}
         />
+      )}
+
+      {screen === 'live' && (
+        <LiveDetectScreen language={language} onBack={goHome} onPhotoReady={handlePhotoReady} />
+      )}
+
+      {screen === 'stats' && (
+        <StatsScreen language={language} entries={history} total={count} onClose={goHome} />
       )}
 
       {screen === 'science' && <ScienceScreen language={language} onClose={goHome} />}

@@ -1,0 +1,215 @@
+/**
+ * TriNetra — Live Detect Screen (REAL-TIME AI vision)
+ * ---------------------------------------------------
+ * The camera feed runs through the AI model continuously. Every ~700ms
+ * a frame is analyzed and boxes are drawn around every object the AI sees.
+ * This is the most impressive demo feature: point the camera at anything
+ * and watch the app recognize it live.
+ */
+import { useEffect, useRef, useState } from 'react'
+import { ArrowLeft, ScanLine, Camera } from 'lucide-react'
+import type { Detection, LanguageCode } from '../types'
+import { getKnowledge } from '../core/knowledgeBase'
+import { t } from '../core/i18n'
+import { confidencePercent } from '../core/util'
+
+interface Props {
+  language: LanguageCode
+  onBack: () => void
+  onPhotoReady: (image: HTMLImageElement, dataUrl: string) => void
+}
+
+export default function LiveDetectScreen({ language, onBack, onPhotoReady }: Props) {
+  const L = (en: string, hi: string, mr: string) =>
+    language === 'mr' ? mr : language === 'hi' ? hi : en
+
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const streamRef = useRef<MediaStream | null>(null)
+  const rafRef = useRef<number>(0)
+  const runningRef = useRef(false)
+  const lastRunRef = useRef(0)
+
+  const [ready, setReady] = useState(false)
+  const [error, setError] = useState('')
+  const [boxes, setBoxes] = useState<Detection[]>([])
+  const [topName, setTopName] = useState('')
+
+  /** Load the AI model lazily and start the live loop. */
+  useEffect(() => {
+    let cancelled = false
+
+    const boot = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false,
+        })
+        if (cancelled) {
+          stream.getTracks().forEach((tr) => tr.stop())
+          return
+        }
+        streamRef.current = stream
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream
+          await videoRef.current.play()
+        }
+
+        // Load the model NOW (so the first detection is instant).
+        const recognition = await import('../core/recognition')
+        await recognition.preloadModel()
+
+        setReady(true)
+        runningRef.current = true
+        lastRunRef.current = 0
+        loop()
+      } catch {
+        if (!cancelled) {
+          setError(
+            L(
+              'Camera not available. Please use the photo mode instead.',
+              'कैमरा उपलब्ध नहीं है। कृपया फोटो मोड का उपयोग करें।',
+              'कॅमेरा उपलब्ध नाही. कृपया फोटो मोड वापरा.',
+            ),
+          )
+        }
+      }
+    }
+
+    const loop = () => {
+      if (!runningRef.current) return
+      const now = performance.now()
+      if (now - lastRunRef.current > 700) {
+        lastRunRef.current = now
+        void runDetection()
+      }
+      rafRef.current = requestAnimationFrame(loop)
+    }
+
+    const runDetection = async () => {
+      const video = videoRef.current
+      const canvas = canvasRef.current
+      if (!video || !canvas || video.videoWidth === 0) return
+      const ctx = canvas.getContext('2d')
+      if (!ctx) return
+
+      canvas.width = video.videoWidth
+      canvas.height = video.videoHeight
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
+
+      try {
+        const recognition = await import('../core/recognition')
+        const detections = await recognition.detectObjects(canvas)
+        // Redraw the frame + boxes.
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
+        ctx.lineWidth = 4
+        for (const d of detections) {
+          ctx.strokeStyle = '#f87171'
+          ctx.fillStyle = '#f87171'
+          ctx.strokeRect(d.bbox[0], d.bbox[1], d.bbox[2], d.bbox[3])
+          const conf = confidencePercent(d)
+          ctx.font = 'bold 20px sans-serif'
+          const labelText = `${d.className} ${conf}%`
+          const w = ctx.measureText(labelText).width + 12
+          const labelY = Math.max(d.bbox[1] - 26, 0)
+          ctx.fillRect(d.bbox[0], labelY, w, 24)
+          ctx.fillStyle = '#fff'
+          ctx.fillText(labelText, d.bbox[0] + 6, labelY + 17)
+          ctx.fillStyle = '#f87171'
+        }
+        setBoxes(detections)
+        const top = detections[0]
+        setTopName(top ? t(getKnowledge(top.className).names, language) : '')
+      } catch {
+        /* next frame will retry */
+      }
+    }
+
+    void boot()
+
+    return () => {
+      cancelled = true
+      runningRef.current = false
+      cancelAnimationFrame(rafRef.current)
+      streamRef.current?.getTracks().forEach((tr) => tr.stop())
+      streamRef.current = null
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [language])
+
+  /** Capture the current frame and hand it to the normal pipeline. */
+  const capture = () => {
+    const video = videoRef.current
+    if (!video || video.videoWidth === 0) return
+    const canvas = document.createElement('canvas')
+    canvas.width = video.videoWidth
+    canvas.height = video.videoHeight
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    ctx.drawImage(video, 0, 0)
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.9)
+    const img = new Image()
+    img.onload = () => {
+      runningRef.current = false
+      cancelAnimationFrame(rafRef.current)
+      streamRef.current?.getTracks().forEach((tr) => tr.stop())
+      streamRef.current = null
+      onPhotoReady(img, dataUrl)
+    }
+    img.src = dataUrl
+  }
+
+  return (
+    <div className="live-screen">
+      <div className="camera-topbar">
+        <button type="button" className="icon-btn" onClick={() => { runningRef.current = false; cancelAnimationFrame(rafRef.current); streamRef.current?.getTracks().forEach((tr) => tr.stop()); onBack() }} aria-label="Back">
+          <ArrowLeft size={22} />
+        </button>
+        <h2>
+          <ScanLine size={18} style={{ verticalAlign: '-3px', marginRight: 6 }} />
+          {L('Live AI Detection', 'लाइव AI पहचान', 'लाइव्ह AI ओळख')}
+        </h2>
+        <div className="icon-btn spacer" />
+      </div>
+
+      {error ? (
+        <div className="empty-state">
+          <p>{error}</p>
+          <button type="button" className="action-btn primary" onClick={onBack}>
+            {L('Back', 'वापस', 'मागे')}
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="live-stage">
+            <video ref={videoRef} className="live-video" playsInline muted />
+            <canvas ref={canvasRef} className="live-canvas" />
+            {!ready && <div className="live-loading">{L('Loading AI…', 'AI लोड हो रहा है…', 'AI लोड होत आहे…')}</div>}
+            {ready && (
+              <div className="live-status">
+                <span className="live-dot" />
+                {topName
+                  ? `${L('Now seeing', 'अभी देख रहा है', 'आत्ता पाहत आहे')}: ${topName}`
+                  : L('Point at an object…', 'किसी वस्तु की ओर इंगित करें…', 'एखाद्या वस्तूकडे निर्देशित करा…')}
+              </div>
+            )}
+            {ready && boxes.length > 0 && (
+              <div className="live-count">
+                {L('Objects', 'वस्तुएं', 'वस्तू')}: {boxes.length}
+              </div>
+            )}
+          </div>
+
+          <div className="camera-actions">
+            <button type="button" className="capture-btn" onClick={capture} disabled={!ready} aria-label="Capture">
+              <span className="capture-ring" />
+            </button>
+            <button type="button" className="ghost-btn" onClick={() => { runningRef.current = false; cancelAnimationFrame(rafRef.current); streamRef.current?.getTracks().forEach((tr) => tr.stop()); onBack() }}>
+              <Camera size={18} /> {L('Back', 'वापस', 'मागे')}
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}

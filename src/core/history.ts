@@ -96,3 +96,25 @@ export function formatDate(ms: number, lang: LanguageCode): string {
   })
   return `${date} · ${time}`
 }
+
+/**
+ * Per-object counts across ALL history entries.
+ * @returns e.g. [{ className: 'bottle', count: 3 }, ...] sorted desc.
+ */
+export function classCounts(entries: HistoryEntry[]): { className: string; count: number }[] {
+  const map = new Map<string, number>()
+  for (const e of entries) {
+    map.set(e.objectClass, (map.get(e.objectClass) ?? 0) + 1)
+  }
+  return Array.from(map.entries())
+    .map(([className, count]) => ({ className, count }))
+    .sort((a, b) => b.count - a.count)
+}
+
+/** Most-detected object (by name in the chosen language) or null. */
+export function topClass(entries: HistoryEntry[], _lang: LanguageCode): HistoryEntry | null {
+  if (entries.length === 0) return null
+  const counts = classCounts(entries)
+  const top = counts[0]
+  return entries.find((e) => e.objectClass === top?.className) ?? entries[0]
+}
