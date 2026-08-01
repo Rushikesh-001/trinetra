@@ -9,10 +9,11 @@ self.addEventListener('install', (event) => {
   self.skipWaiting()
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll([
-  "./assets/index-CyUG9-NU.js",
-  "./assets/index-gQ2Snmed.css",
-  "./assets/recognition-DnZyLXiG.js",
+  "./assets/index-Bm8QRniO.css",
+  "./assets/index-D2PH_IpG.js",
+  "./assets/recognition-D2pz4YiO.js",
   "./favicon.svg",
+  "./flyer.html",
   "./index.html",
   "./manifest.webmanifest",
   "./samples/apple.jpg",
@@ -29,7 +30,8 @@ self.addEventListener('install', (event) => {
   "./samples/remote.jpg",
   "./samples/scissors.jpg",
   "./samples/tv.jpg",
-  "./sw.js"
+  "./sw.js",
+  "./trinetra-qr.png"
 ])),
   )
 })
