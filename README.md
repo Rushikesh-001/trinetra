@@ -31,6 +31,11 @@ the first visit (PWA).
 9. **🔢 Scan counter** — total objects scanned, shown on the home screen.
 10. **🖼️ 14 sample photos** — banana, bottle, chair, cup, phone, book, dog, cat,
     apple, orange, laptop, TV, remote, scissors — always demo-ready.
+11. **🎯 AI Vision box** — the photo with the AI's detection box drawn on it.
+12. **📹 Live AI detection** — point the camera at anything; objects are
+    recognized in real time with on-screen boxes.
+13. **🏆 Stats dashboard** — total scans, most-detected object, bar breakdown.
+14. **📄 Printable flyer** — `flyer.html` + QR code of the live URL (in `dist/`).
 
 ---
 
