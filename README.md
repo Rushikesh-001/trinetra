@@ -5,6 +5,13 @@
 > browser → see a 3D model + full explanation in **English / हिन्दी / मराठी**,
 > with a usage guide, safety note, fun fact, voice narration, and a quiz.
 
+## 🌐 LIVE
+
+**https://rushikesh-001.github.io/trinetra/**
+
+Works on any phone/PC, installable like an app, and works **offline** after
+the first visit (PWA).
+
 ---
 
 ## ✨ What it does (the demo story)
