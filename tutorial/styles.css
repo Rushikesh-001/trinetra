@@ -701,3 +701,148 @@ a { color: var(--accent2); text-decoration: none; }
   .step-head { flex-direction: column; }
   .hero { padding-top: 120px; }
 }
+
+/* ============ Deep AI architecture diagram ============ */
+.deep-arch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 28px 0;
+}
+.deep-layer {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+.deep-layer h4 { margin: 0 0 4px; font-size: 16px; }
+.deep-layer p { margin: 0; font-size: 13px; color: var(--muted, #9aa3b5); }
+.deep-layer-num {
+  flex: 0 0 auto;
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  box-shadow: 0 6px 14px rgba(139, 92, 246, 0.4);
+}
+.deep-arrow {
+  color: #8b5cf6;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 0;
+}
+.deep-result {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.1));
+  border-color: rgba(167, 139, 250, 0.5);
+}
+
+/* ============ Deep AI why grid ============ */
+.deep-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+.deep-why {
+  padding: 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.deep-why-icon { font-size: 26px; }
+.deep-why h3 { margin: 8px 0 8px; font-size: 15px; }
+.deep-why p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted, #9aa3b5); }
+.deep-code { margin-top: 10px; }
+
+/* ============ Results table ============ */
+.pipe-step.deep-pipe {
+  border-color: rgba(139, 92, 246, 0.55);
+  background: rgba(139, 92, 246, 0.08);
+}
+
+/* ============ FAQ ============ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.faq-item {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+.faq-item[open] { border-color: rgba(139, 92, 246, 0.45); }
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 18px;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-size: 20px;
+  font-weight: 700;
+  color: #8b5cf6;
+  transition: transform 0.2s ease;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-body { padding: 0 18px 16px; }
+.faq-body p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted, #9aa3b5); }
+
+/* ============ Checklist ============ */
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.check-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.check-box {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  box-shadow: 0 4px 10px rgba(52, 211, 153, 0.3);
+}
+.check-item h4, .check-item b { display: block; margin: 0 0 2px; font-size: 14px; }
+.check-item p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted, #9aa3b5); }
+.check-item.check-deep { border-color: rgba(139, 92, 246, 0.45); }
+.check-item.check-deep .check-box { background: linear-gradient(135deg, #8b5cf6, #6366f1); box-shadow: 0 4px 10px rgba(139, 92, 246, 0.35); }
+.summary-card.summary-deep { border-color: rgba(139, 92, 246, 0.5); }
+
+/* ============ Responsive ============ */
+@media (max-width: 760px) {
+  .deep-why-grid { grid-template-columns: 1fr; }
+  .checklist { grid-template-columns: 1fr; }
+}
