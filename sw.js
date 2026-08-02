@@ -31,7 +31,10 @@ self.addEventListener('install', (event) => {
   "./samples/scissors.jpg",
   "./samples/tv.jpg",
   "./sw.js",
-  "./trinetra-qr.png"
+  "./trinetra-qr.png",
+  "./tutorial/index.html",
+  "./tutorial/script.js",
+  "./tutorial/styles.css"
 ])),
   )
 })
