@@ -1,10 +1,10 @@
 /**
- * TriNetra — Home Screen
- * ----------------------
- * The landing screen: app branding, feature highlights, sample photos,
- * the start button, scan counter and links to History + "How it works".
+ * TriNetra — Home Screen (v2 — Premium)
+ * -------------------------------------
+ * Premium landing: dramatic hero, bento-style feature grid, a clear
+ * primary action, organized secondary tools and a polished sample picker.
  */
-import { Camera, Languages, Sparkles, Box, History, Info, ScanLine, BarChart3 } from 'lucide-react'
+import { Camera, Languages, Sparkles, Box, History, Info, ScanLine, BarChart3, ArrowRight } from 'lucide-react'
 import type { LanguageCode } from '../types'
 import LanguageSelector from './LanguageSelector'
 
@@ -21,7 +21,7 @@ interface Props {
 }
 
 /** Built-in demo photos — perfect when you have no camera or no object at hand. */
-const BASE = import.meta.env.BASE_URL // './' in prod, '/' in dev — works on any sub-path
+const BASE = import.meta.env.BASE_URL
 export const SAMPLES = [
   { url: `${BASE}samples/banana.jpg`, label: 'Banana', langLabel: { en: 'Banana', hi: 'केला', mr: 'केळे' } },
   { url: `${BASE}samples/bottle.jpg`, label: 'Bottle', langLabel: { en: 'Bottle', hi: 'बोतल', mr: 'बाटली' } },
@@ -39,93 +39,142 @@ export const SAMPLES = [
   { url: `${BASE}samples/scissors.jpg`, label: 'Scissors', langLabel: { en: 'Scissors', hi: 'कैंची', mr: 'कात्री' } },
 ]
 
+/** Localized strings for the home screen. */
+const copy = {
+  en: {
+    tagline: 'Every object has a story. See it in 3D.',
+    take: 'Take a photo',
+    takeDesc: 'Capture or upload any object.',
+    ai: 'AI identifies',
+    aiDesc: 'Real AI recognizes it right in your browser.',
+    d3: 'See in 3D',
+    d3Desc: 'Rotate, zoom and explore a detailed 3D model.',
+    lang: 'In your language',
+    langDesc: 'Explanations & guides in English, Hindi, Marathi.',
+    start: 'Start — Take a Photo',
+    live: 'Live AI — instant detection',
+    history: 'Past scans',
+    how: 'How it works',
+    stats: 'My stats',
+    samples: 'Or try a sample photo for the demo:',
+    privacy: 'Your photo never leaves your device — all analysis happens on your phone.',
+    scanned: (n: number) => `${n} objects scanned so far`,
+    powered: 'Real AI on-device · TensorFlow.js · Works offline',
+  },
+  hi: {
+    tagline: 'हर वस्तु की एक कहानी है। उसे 3D में देखें।',
+    take: 'फोटो लें',
+    takeDesc: 'किसी भी वस्तु का फोटो लें या अपलोड करें।',
+    ai: 'AI पहचानता है',
+    aiDesc: 'शक्तिशाली AI आपके ब्राउज़र में वस्तु पहचानता है।',
+    d3: '3D में देखें',
+    d3Desc: '3D मॉडल घुमाएं, ज़ूम करें और हर कोण से देखें।',
+    lang: 'आपकी भाषा में',
+    langDesc: 'अंग्रेज़ी, हिंदी और मराठी में स्पष्टीकरण और उपयोग गाइड।',
+    start: 'शुरू करें — फोटो लें',
+    live: 'लाइव AI — तुरंत पहचानें',
+    history: 'पिछले स्कैन',
+    how: 'यह कैसे काम करता है',
+    stats: 'मेरे आँकड़े',
+    samples: 'या डेमो के लिए नमूना फोटो चुनें:',
+    privacy: 'आपका फोटो कहीं नहीं भेजा जाता — सारा विश्लेषण आपके डिवाइस पर होता है।',
+    scanned: (n: number) => `अब तक ${n} वस्तुओं को स्कैन किया`,
+    powered: 'असली AI आपके डिवाइस पर · TensorFlow.js · ऑफ़लाइन चलता है',
+  },
+  mr: {
+    tagline: 'प्रत्येक वस्तूची गोष्ट आहे. ती 3D मध्ये पहा.',
+    take: 'फोटो घ्या',
+    takeDesc: 'कोणत्याही वस्तूचा फोटो काढा किंवा अपलोड करा.',
+    ai: 'AI ओळखते',
+    aiDesc: 'शक्तिशाली AI तुमच्या ब्राउझरमध्ये वस्तू ओळखते.',
+    d3: '3D मध्ये पहा',
+    d3Desc: '3D मॉडेल फिरवा, ज़ूम करा आणि प्रत्येक कोनातून पहा.',
+    lang: 'तुमच्या भाषेत',
+    langDesc: 'इंग्रजी, हिंदी आणि मराठीत स्पष्टीकरण आणि वापर मार्गदर्शन.',
+    start: 'सुरु करा — फोटो घ्या',
+    live: 'लाइव्ह AI — त्वरित ओळख',
+    history: 'मागील स्कॅन',
+    how: 'हे कसे काम करते?',
+    stats: 'माझी आकडेवारी',
+    samples: 'किंवा डेमोसाठी नमुना फोटो निवडा:',
+    privacy: 'तुमचा फोटो कुठेही पाठवला जात नाही — सर्व विश्लेषण तुमच्या डिव्हाइसवरच होते.',
+    scanned: (n: number) => `आतापर्यंत ${n} वस्तू स्कॅन केल्या`,
+    powered: 'खरं AI तुमच्या डिव्हाइसवर · TensorFlow.js · ऑफलाइन चालते',
+  },
+}
+
 export default function HomeScreen({ language, onLanguageChange, onStart, onSample, onHistory, onScience, onLive, onStats, scanCount }: Props) {
+  const c = copy[language]
+
   return (
     <div className="home-screen">
-      <LanguageSelector value={language} onChange={onLanguageChange} />
+      <div className="home-topbar">
+        <span className="home-brand">🧿 TriNetra</span>
+        <LanguageSelector value={language} onChange={onLanguageChange} />
+      </div>
 
+      {/* ---- Hero ---- */}
       <div className="hero">
+        <div className="hero-glow" aria-hidden="true" />
         <div className="logo-mark" aria-hidden="true">
-          <Box size={42} strokeWidth={1.5} />
+          <Box size={40} strokeWidth={1.4} />
           <span className="eye-dot" />
         </div>
         <h1 className="app-name">
           Tri<span className="accent">Netra</span>
         </h1>
-        <p className="tagline">
-          {language === 'mr'
-            ? 'प्रत्येक वस्तूची गोष्ट आहे. ती 3D मध्ये पहा.'
-            : language === 'hi'
-              ? 'हर वस्तु की एक कहानी है। उसे 3D में देखें।'
-              : 'Every object has a story. See it in 3D.'}
-        </p>
+        <p className="tagline">{c.tagline}</p>
         {scanCount > 0 && (
           <p className="scan-counter">
-            <ScanLine size={16} />
-            {language === 'mr'
-              ? `आतापर्यंत ${scanCount} वस्तू स्कॅन केल्या`
-              : language === 'hi'
-                ? `अब तक ${scanCount} वस्तुओं को स्कैन किया`
-                : `${scanCount} objects scanned so far`}
+            <ScanLine size={15} />
+            {c.scanned(scanCount)}
           </p>
         )}
+        <p className="powered">{c.powered}</p>
       </div>
 
+      {/* ---- Primary action ---- */}
+      <button type="button" className="start-btn" onClick={onStart}>
+        <Camera size={22} />
+        <span>{c.start}</span>
+        <ArrowRight size={20} className="start-arrow" />
+      </button>
+
+      {/* ---- Feature bento grid ---- */}
       <div className="features">
-        <div className="feature-card">
-          <Camera size={26} />
-          <h3>{language === 'mr' ? 'फोटो घ्या' : language === 'hi' ? 'फोटो लें' : 'Take a photo'}</h3>
-          <p>
-            {language === 'mr'
-              ? 'कोणत्याही वस्तूचा फोटो काढा किंवा अपलोड करा.'
-              : language === 'hi'
-                ? 'किसी भी वस्तु का फोटो लें या अपलोड करें।'
-                : 'Capture or upload any object.'}
-          </p>
+        <div className="feature-card feat-wide">
+          <div className="feat-icon"><Camera size={24} /></div>
+          <div>
+            <h3>{c.take}</h3>
+            <p>{c.takeDesc}</p>
+          </div>
         </div>
         <div className="feature-card">
-          <Sparkles size={26} />
-          <h3>{language === 'mr' ? 'AI ओळखते' : language === 'hi' ? 'AI पहचानता है' : 'AI identifies'}</h3>
-          <p>
-            {language === 'mr'
-              ? 'शक्तिशाली AI तुमच्या ब्राउझरमध्ये वस्तू ओळखते.'
-              : language === 'hi'
-                ? 'शक्तिशाली AI आपके ब्राउज़र में वस्तु पहचानता है।'
-                : 'Powerful AI recognizes it right in your browser.'}
-          </p>
+          <div className="feat-icon"><Sparkles size={24} /></div>
+          <div>
+            <h3>{c.ai}</h3>
+            <p>{c.aiDesc}</p>
+          </div>
         </div>
         <div className="feature-card">
-          <Box size={26} />
-          <h3>{language === 'mr' ? '3D मध्ये पहा' : language === 'hi' ? '3D में देखें' : 'See in 3D'}</h3>
-          <p>
-            {language === 'mr'
-              ? '3D मॉडेल फिरवा, ज़ूम करा आणि प्रत्येक कोनातून पहा.'
-              : language === 'hi'
-                ? '3D मॉडल घुमाएं, ज़ूम करें और हर कोण से देखें।'
-                : 'Rotate, zoom and explore the 3D model.'}
-          </p>
+          <div className="feat-icon"><Box size={24} /></div>
+          <div>
+            <h3>{c.d3}</h3>
+            <p>{c.d3Desc}</p>
+          </div>
         </div>
         <div className="feature-card">
-          <Languages size={26} />
-          <h3>{language === 'mr' ? 'तुमच्या भाषेत' : language === 'hi' ? 'आपकी भाषा में' : 'In your language'}</h3>
-          <p>
-            {language === 'mr'
-              ? 'इंग्रजी, हिंदी आणि मराठीत स्पष्टीकरण आणि वापर मार्गदर्शन.'
-              : language === 'hi'
-                ? 'अंग्रेज़ी, हिंदी और मराठी में स्पष्टीकरण और उपयोग गाइड।'
-                : 'Explanations & usage guides in English, Hindi, Marathi.'}
-          </p>
+          <div className="feat-icon"><Languages size={24} /></div>
+          <div>
+            <h3>{c.lang}</h3>
+            <p>{c.langDesc}</p>
+          </div>
         </div>
       </div>
 
+      {/* ---- Sample picker ---- */}
       <div className="sample-section">
-        <p className="sample-title">
-          {language === 'mr'
-            ? 'किंवा डेमोसाठी नमुना फोटो निवडा:'
-            : language === 'hi'
-              ? 'या डेमो के लिए नमूना फोटो चुनें:'
-              : 'Or pick a sample photo for the demo:'}
-        </p>
+        <p className="sample-title">{c.samples}</p>
         <div className="sample-grid">
           {SAMPLES.map((s) => (
             <button
@@ -141,54 +190,27 @@ export default function HomeScreen({ language, onLanguageChange, onStart, onSamp
         </div>
       </div>
 
-      <button type="button" className="start-btn" onClick={onStart}>
-        <Camera size={22} />
-        <span>
-          {language === 'mr'
-            ? 'सुरु करा — फोटो घ्या'
-            : language === 'hi'
-              ? 'शुरू करें — फोटो लें'
-              : 'Start — Take a Photo'}
-        </span>
-      </button>
+      {/* ---- Secondary tools ---- */}
+      <div className="tool-grid">
+        <button type="button" className="tool-btn live" onClick={onLive}>
+          <span className="live-dot" />
+          <span>{c.live}</span>
+        </button>
+        <button type="button" className="tool-btn" onClick={onHistory}>
+          <History size={18} />
+          <span>{c.history}</span>
+        </button>
+        <button type="button" className="tool-btn" onClick={onScience}>
+          <Info size={18} />
+          <span>{c.how}</span>
+        </button>
+        <button type="button" className="tool-btn" onClick={onStats}>
+          <BarChart3 size={18} />
+          <span>{c.stats}</span>
+        </button>
+      </div>
 
-      <button type="button" className="live-btn" onClick={onLive}>
-        <span className="live-dot" />
-        <span>
-          {language === 'mr'
-            ? 'लाइव्ह AI — थेट कॅमेर्यावर ओळखा'
-            : language === 'hi'
-              ? 'लाइव AI — कैमरे पर तुरंत पहचानें'
-              : 'Live AI — point camera, detect instantly'}
-        </span>
-      </button>
-
-      <button type="button" className="history-btn" onClick={onHistory}>
-        <History size={18} />
-        <span>
-          {language === 'mr' ? 'मागील स्कॅन पहा' : language === 'hi' ? 'पिछले स्कैन देखें' : 'View past scans'}
-        </span>
-      </button>
-
-      <button type="button" className="history-btn" onClick={onScience}>
-        <Info size={18} />
-        <span>
-          {language === 'mr' ? 'हे कसे काम करते?' : language === 'hi' ? 'यह कैसे काम करता है?' : 'How it works'}
-        </span>
-      </button>
-
-      <button type="button" className="history-btn" onClick={onStats}>
-        <BarChart3 size={18} />
-        <span>
-          {language === 'mr' ? 'माझी आकडेवारी' : language === 'hi' ? 'मेरे आँकड़े' : 'My stats'}
-        </span>
-      </button>
-
-      <p className="privacy-note">
-        🔒 {language === 'mr' ? 'तुमचा फोटो कुठेही पाठवला जात नाही — सर्व विश्लेषण तुमच्या डिव्हाइसवरच होते.'
-          : language === 'hi' ? 'आपका फोटो कहीं नहीं भेजा जाता — सारा विश्लेषण आपके डिवाइस पर होता है.'
-          : 'Your photo never leaves your device — all analysis happens on your phone.'}
-      </p>
+      <p className="privacy-note">🔒 {c.privacy}</p>
     </div>
   )
 }

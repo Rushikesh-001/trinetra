@@ -104,8 +104,18 @@ export default function CameraScreen({ language, onBack, onPhotoReady }: Props) 
           <video ref={videoRef} className="camera-preview" playsInline muted />
         ) : (
           <div className="camera-placeholder">
-            <Camera size={56} strokeWidth={1.2} />
+            <div className="cam-glow" aria-hidden="true" />
+            <div className="cam-frame">
+              <div className="cam-corner tl" />
+              <div className="cam-corner tr" />
+              <div className="cam-corner bl" />
+              <div className="cam-corner br" />
+              <Camera size={64} strokeWidth={1.1} className="cam-icon" />
+            </div>
             <p>{L('Camera preview will appear here', 'कैमरा पूर्वावलोकन यहां दिखेगा', 'कॅमेरा पूर्वावलोकन इथे दिसेल')}</p>
+            <p className="cam-sub">
+              {L('Point at any object — TriNetra identifies it instantly', 'किसी भी वस्तु पर लक्ष्य करें — TriNetra तुरंत पहचानता है', 'कोणत्याही वस्तूवर लक्ष्य ठेवा — TriNetra लगेच ओळखते')}
+            </p>
           </div>
         )}
       </div>

@@ -1,20 +1,19 @@
 /**
- * TriNetra — Result Screen
- * ------------------------
- * The main "wow" screen: shows the 3D model of the recognized object,
- * its name, description, usage guide, safety note, fun fact and voice.
+ * TriNetra — Result Screen (v2 — Premium)
+ * ---------------------------------------
+ * The main "wow" screen: studio-quality 3D model, object name, confidence
+ * badge, description, usage guide, safety, fun fact, voice and quiz.
  */
-import { ArrowLeft, Camera, Share2, ShieldAlert, Star } from 'lucide-react'
+import { ArrowLeft, Camera, Share2, ShieldAlert, Star, Sparkles } from 'lucide-react'
 import ModelViewer3D from './ModelViewer3D'
 import UsageGuide from './UsageGuide'
 import VoiceNarration from './VoiceNarration'
 import LanguageSelector from './LanguageSelector'
 import Quiz from './Quiz'
 import AIVisionPanel from './AIVisionPanel'
+import DeepAIPanel from './DeepAIPanel'
 import { t } from '../core/i18n'
 import type { LanguageCode, ObjectKnowledge, Detection } from '../types'
-// NOTE: import the tiny helper from util, NOT from recognition — that keeps
-// the heavy AI code out of the initial bundle (it's lazy-loaded elsewhere).
 import { confidencePercent } from '../core/util'
 
 interface Props {
@@ -33,8 +32,6 @@ export default function ResultScreen({ language, onLanguageChange, knowledge, de
   const safety = t(knowledge.safety, language)
   const funFact = t(knowledge.funFact, language)
   const confidence = detection ? confidencePercent(detection) : null
-
-  // The full narration text combines all the useful information.
   const narration = `${name}. ${description} ${safety} ${funFact}`
 
   const share = async () => {
@@ -51,6 +48,14 @@ export default function ResultScreen({ language, onLanguageChange, knowledge, de
     }
   }
 
+  const confLabel = confidence !== null
+    ? (language === 'mr'
+        ? `AI आत्मविश्वास ${confidence}%`
+        : language === 'hi'
+          ? `AI विश्वास ${confidence}%`
+          : `AI confidence ${confidence}%`)
+    : null
+
   return (
     <div className="result-screen">
       <div className="result-topbar">
@@ -64,6 +69,20 @@ export default function ResultScreen({ language, onLanguageChange, knowledge, de
             <Share2 size={20} />
           </button>
         </div>
+      </div>
+
+      {/* Hero strip: object identity */}
+      <div className="result-hero">
+        <div>
+          <p className="category-tag">{knowledge.category}</p>
+          <h2 className="object-name">{name}</h2>
+        </div>
+        {confidence !== null && (
+          <div className="conf-badge" title={confLabel ?? ''}>
+            <Sparkles size={14} />
+            <span>{confidence}%</span>
+          </div>
+        )}
       </div>
 
       <div className="result-grid">
@@ -82,23 +101,9 @@ export default function ResultScreen({ language, onLanguageChange, knowledge, de
         {/* Information panel */}
         <div className="panel info-panel">
           <div className="info-head">
-            <div>
-              <p className="category-tag">{knowledge.category}</p>
-              <h2 className="object-name">{name}</h2>
-              {confidence !== null && (
-                <p className="confidence">
-                  {language === 'mr'
-                    ? `आत्मविश्वास: ${confidence}%`
-                    : language === 'hi'
-                      ? `विश्वास: ${confidence}%`
-                      : `Confidence: ${confidence}%`}
-                </p>
-              )}
-            </div>
+            <p className="description">{description}</p>
             <VoiceNarration text={narration} lang={language} />
           </div>
-
-          <p className="description">{description}</p>
 
           <UsageGuide knowledge={knowledge} language={language} />
 
@@ -111,6 +116,9 @@ export default function ResultScreen({ language, onLanguageChange, knowledge, de
             <Star size={16} />
             <p>{funFact}</p>
           </div>
+
+          {/* Top-Class AI: fine-grained recognition (lazy CLIP) */}
+          <DeepAIPanel photoUrl={photoUrl} className={knowledge.className} language={language} />
 
           {/* Quiz — test what you learned */}
           <div className="quiz-section">

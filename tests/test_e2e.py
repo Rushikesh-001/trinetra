@@ -30,7 +30,7 @@ def main():
         page.screenshot(path=r"C:\Users\Rushikesh\trinetra\tests\1_home.png")
 
         # 1b. Science / How it works screen
-        page.click("text=How it works")
+        page.click(".tool-btn >> nth=2")  # How it works (live=0, history=1, how=2, stats=3)
         page.wait_for_selector(".science-screen", timeout=10000)
         page.wait_for_selector(".science-card", timeout=10000)
         print("OK: Science screen loaded")
@@ -121,7 +121,7 @@ def main():
         # 11. History — back home, open history, verify entries exist
         page.click(".icon-btn >> nth=0")
         page.wait_for_selector(".home-screen", timeout=10000)
-        page.click(".history-btn")
+        page.click(".tool-btn >> nth=1")  # History (index: live=0, history=1)
         page.wait_for_selector(".history-screen", timeout=10000)
         page.wait_for_selector(".history-item", timeout=10000)
         count = page.locator(".history-item").count()
@@ -142,7 +142,7 @@ def main():
         page.screenshot(path=r"C:\Users\Rushikesh\trinetra\tests\11_counter.png")
 
         # 13. Stats screen — click My stats, verify cards + breakdown
-        page.click("text=My stats")
+        page.click(".tool-btn >> nth=3")  # Stats (live=0, history=1, how=2, stats=3)
         page.wait_for_selector(".stats-screen", timeout=10000)
         page.wait_for_selector(".stat-card", timeout=10000)
         page.wait_for_selector(".bar-row", timeout=10000)
@@ -151,7 +151,7 @@ def main():
         page.click(".start-btn")  # back to home
 
         # 14. Live AI button present on home
-        page.wait_for_selector(".live-btn", timeout=10000)
+        page.wait_for_selector(".tool-btn.live", timeout=10000)
         print("OK: Live AI button present")
         page.screenshot(path=r"C:\Users\Rushikesh\trinetra\tests\13_live_btn.png")
 

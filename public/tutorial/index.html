@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Build TriNetra — A Complete Guide (Without AI Coding)</title>
+  <meta name="description" content="Step-by-step guide: how the TriNetra AI photo analyzer app was built — every step, every language, why we used it. Written for students and teachers." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ======================= NAV ======================= -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>Build <b>TriNetra</b></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#core">Core Base</a>
+        <a href="#languages">Languages</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#structure">Structure</a>
+        <a href="#steps">Steps</a>
+        <a href="#deep-ai">Deep AI</a>
+        <a href="#results">Results</a>
+        <a href="#faq">FAQ</a>
+        <a href="#privacy">Privacy</a>
+        <a class="nav-cta" href="https://rushikesh-001.github.io/trinetra/" target="_blank" rel="noopener">Live App ↗</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================= HERO ======================= -->
+  <header class="hero" id="top">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-inner">
+      <p class="eyebrow reveal">🧿 Complete Build Guide — No AI Code Generator Used</p>
+      <h1 class="hero-title reveal">How to Build <span class="grad">TriNetra</span><br />from Scratch</h1>
+      <p class="hero-sub reveal">
+        Every concept. Every language. Every step — explained simply for students and teachers.
+        This is how a real AI photo analyzer works, built by hand, one piece at a time —
+        from instant object detection to <b>Deep AI fine-grained recognition</b> that knows
+        the difference between a MacBook Pro and a gaming laptop.
+      </p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#steps">Start the 11 Steps</a>
+        <a class="btn btn-ghost" href="https://rushikesh-001.github.io/trinetra/" target="_blank" rel="noopener">Try the Live App</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat"><b>80</b><span>objects recognized</span></div>
+        <div class="stat"><b>∞</b><span>Deep AI fine IDs</span></div>
+        <div class="stat"><b>3</b><span>languages</span></div>
+        <div class="stat"><b>100%</b><span>on-device AI</span></div>
+        <div class="stat"><b>0</b><span>server needed</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= INTRO ======================= -->
+  <section class="section" id="intro">
+    <div class="container">
+      <p class="section-label reveal">Introduction</p>
+      <h2 class="section-title reveal">What is TriNetra?</h2>
+      <div class="intro-grid">
+        <div class="intro-card reveal">
+          <span class="intro-num">01</span>
+          <h3>An AI Photo Analyzer</h3>
+          <p>Take a photo of any everyday object — TriNetra recognizes it using real machine learning that runs <b>entirely inside the browser</b>.</p>
+        </div>
+        <div class="intro-card reveal">
+          <span class="intro-num">02</span>
+          <h3>A 3D Model Builder</h3>
+          <p>It doesn't stop at a name. TriNetra constructs a <b>rotatable 3D model</b> of the object from mathematical shapes using Three.js.</p>
+        </div>
+        <div class="intro-card reveal">
+          <span class="intro-num">03</span>
+          <h3>A Teacher in 3 Languages</h3>
+          <p>Every result comes with a description, usage guide, safety note and fun fact — in <b>English, हिन्दी and मराठी</b>, read aloud by voice.</p>
+        </div>
+        <div class="intro-card reveal">
+          <span class="intro-num">04</span>
+          <h3>Private & Offline</h3>
+          <p>Because everything runs on-device, <b>photos never leave the phone</b>. A service worker makes the whole app work even without internet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CORE BASE ======================= -->
+  <section class="section section-alt" id="core">
+    <div class="container">
+      <p class="section-label reveal">The Foundation</p>
+      <h2 class="section-title reveal">The Core Base — Every Web App</h2>
+      <p class="section-desc reveal">Before the AI, the 3D, or the voice — there is a plain web application. A web app is built on three core languages. <b>If you know these three, you can build anything.</b></p>
+      <div class="core-grid">
+        <div class="core-card reveal" style="--accent:#8b5cf6">
+          <div class="core-icon">🧱</div>
+          <h3>HTML</h3>
+          <p class="core-role">Structure</p>
+          <p>The skeleton. Headings, buttons, boxes — everything you see is structured markup. In React we write a smarter version called <b>JSX</b>.</p>
+        </div>
+        <div class="core-card reveal" style="--accent:#3b82f6">
+          <div class="core-icon">🎨</div>
+          <h3>CSS</h3>
+          <p class="core-role">Style &amp; Design</p>
+          <p>Colors, dark glassmorphism theme, smooth animations, mobile layout. Every beautiful pixel of TriNetra comes from <b>styles.css</b>.</p>
+        </div>
+        <div class="core-card reveal" style="--accent:#34d399">
+          <div class="core-icon">⚡</div>
+          <h3>JavaScript</h3>
+          <p class="core-role">Behavior &amp; Logic</p>
+          <p>The brain of interactivity — camera, AI, 3D, voice, navigation. TriNetra uses <b>TypeScript</b>, a safer JavaScript that catches mistakes early.</p>
+        </div>
+      </div>
+      <div class="callout reveal">
+        <span class="callout-icon">💡</span>
+        <div>
+          <b>The zero-bugs secret:</b> TypeScript checks your code <em>before</em> it runs. That is why TriNetra passed 18 automated tests with zero console errors.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= LANGUAGES ======================= -->
+  <section class="section" id="languages">
+    <div class="container">
+      <p class="section-label reveal">The Toolbox</p>
+      <h2 class="section-title reveal">Languages &amp; Technologies Used</h2>
+      <p class="section-desc reveal">Ten tools did the whole job. Here is what each one does — and why we chose it.</p>
+      <div class="lang-table-wrap reveal">
+        <table class="lang-table">
+          <thead>
+            <tr><th>Technology</th><th>Role</th><th>Why we used it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="tech">React + TypeScript</td><td>Frontend framework</td><td>Builds the 10 UI screens as reusable components; TypeScript = error-free JavaScript.</td></tr>
+            <tr><td class="tech">HTML5 / CSS3</td><td>Markup + styling</td><td>Structure and the dark glassmorphism design with smooth animations.</td></tr>
+            <tr><td class="tech">TensorFlow.js + COCO-SSD</td><td>Machine learning (Layer 1)</td><td>Real AI that detects 80 object classes instantly inside the browser — no server.</td></tr>
+            <tr><td class="tech">Transformers.js + CLIP</td><td>Deep AI (Layer 2)</td><td>Zero-shot fine-grained recognition — matches the photo against ANY text labels (brands, breeds, models). ~150 MB, lazy-loaded on demand.</td></tr>
+            <tr><td class="tech">Three.js</td><td>3D graphics</td><td>Renders the interactive, rotatable 3D models of recognized objects.</td></tr>
+            <tr><td class="tech">Web Speech API</td><td>Voice</td><td>Built-in browser voices read explanations aloud in EN / HI / MR.</td></tr>
+            <tr><td class="tech">localStorage</td><td>Data storage</td><td>Saves history &amp; scan counts privately on the device.</td></tr>
+            <tr><td class="tech">Service Worker (PWA)</td><td>Offline</td><td>Caches the whole app so it works without internet and can be installed.</td></tr>
+            <tr><td class="tech">Vite</td><td>Build tool</td><td>Fast dev server and optimized production build (app loads ~235 KB gzipped).</td></tr>
+            <tr><td class="tech">Node.js + npm</td><td>Tooling</td><td>Installs libraries and runs build commands from the terminal.</td></tr>
+            <tr><td class="tech">Git + GitHub Pages</td><td>Hosting</td><td>Stores the code and serves the live website — free, forever.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PIPELINE ======================= -->
+  <section class="section section-alt" id="pipeline">
+    <div class="container">
+      <p class="section-label reveal">Inside the Machine</p>
+      <h2 class="section-title reveal">The Full Pipeline — What Happens on a Scan</h2>
+      <div class="pipe-steps">
+        <div class="pipe-step reveal">
+          <span class="pipe-num">1</span>
+          <h4>Take / Upload Photo</h4>
+          <p>Camera screen captures, or a sample photo loads.</p>
+        </div>
+        <div class="pipe-arrow reveal">→</div>
+        <div class="pipe-step reveal">
+          <span class="pipe-num">2</span>
+          <h4>AI Detects Objects</h4>
+          <p>COCO-SSD finds objects and scores confidence.</p>
+        </div>
+        <div class="pipe-arrow reveal">→</div>
+        <div class="pipe-step reveal">
+          <span class="pipe-num">3</span>
+          <h4>Pick Best Match</h4>
+          <p>Highest-confidence prediction is chosen.</p>
+        </div>
+        <div class="pipe-arrow reveal">→</div>
+        <div class="pipe-step reveal">
+          <span class="pipe-num">4</span>
+          <h4>Load Knowledge</h4>
+          <p>Name, usage, safety, fact — in 3 languages.</p>
+        </div>
+        <div class="pipe-arrow reveal">→</div>
+        <div class="pipe-step reveal">
+          <span class="pipe-num">5</span>
+          <h4>Build 3D Model</h4>
+          <p>Three.js assembles the object from shapes.</p>
+        </div>
+        <div class="pipe-arrow reveal">→</div>
+        <div class="pipe-step reveal">
+          <span class="pipe-num">6</span>
+          <h4>Show Result</h4>
+          <p>3D + explanation + voice + quiz — all at once.</p>
+        </div>
+        <div class="pipe-arrow reveal">→</div>
+        <div class="pipe-step reveal deep-pipe">
+          <span class="pipe-num">7</span>
+          <h4>Deep AI Fine-Check</h4>
+          <p>Optional — CLIP matches against fine-grained labels: "MacBook Pro", "German Shepherd"…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= STRUCTURE ======================= -->
+  <section class="section" id="structure">
+    <div class="container">
+      <p class="section-label reveal">The Codebase</p>
+      <h2 class="section-title reveal">Project Structure — Organized Like a Pro</h2>
+      <div class="structure-grid">
+        <pre class="code-tree reveal"><code><span class="cmt"># trinetra/ — clean separation of concerns</span>
+trinetra/
+├── index.html              <span class="cmt">→ app entry</span>
+├── public/
+│   ├── samples/            <span class="cmt">→ 14 demo photos</span>
+│   ├── manifest.webmanifest <span class="cmt">→ PWA install</span>
+│   ├── sw.js               <span class="cmt">→ offline worker</span>
+│   ├── flyer.html          <span class="cmt">→ printable flyer</span>
+│   └── tutorial/           <span class="cmt">→ this guide!</span>
+├── src/
+│   ├── App.tsx             <span class="cmt">→ screen flow + AI</span>
+│   ├── types.ts            <span class="cmt">→ TypeScript contract</span>
+│   ├── index.css           <span class="cmt">→ design system</span>
+│   ├── core/               <span class="cmt">→ the brain</span>
+│   │   ├── recognition.ts   <span class="cmt">→ AI engine (Layer 1)</span>
+│   │   ├── deepAI.ts        <span class="cmt">→ CLIP Deep AI (Layer 2)</span>
+│   │   ├── deepKnowledge.ts <span class="cmt">→ fine-grained labels</span>
+│   │   ├── knowledgeBase.ts <span class="cmt">→ 3-language data</span>
+│   │   ├── modelBuilder.ts  <span class="cmt">→ 3D shapes</span>
+│   │   ├── tts.ts           <span class="cmt">→ voice</span>
+│   │   ├── i18n.ts          <span class="cmt">→ translations</span>
+│   │   └── history.ts      <span class="cmt">→ stats/storage</span>
+│   └── components/         <span class="cmt">→ 11 UI screens</span>
+└── tests/                   <span class="cmt">→ automated tests</span></code></pre>
+        <div class="structure-why">
+          <h3>Why this structure?</h3>
+          <ul>
+            <li><b>core/ = the brain</b> — pure logic that never touches the screen.</li>
+            <li><b>components/ = the face</b> — visual building blocks, one job each.</li>
+            <li><b>One file, one job</b> — find and fix anything in seconds.</li>
+            <li><b>Separation of concerns</b> — the golden rule of clean code.</li>
+          </ul>
+          <div class="callout reveal">
+            <span class="callout-icon">🧠</span>
+            <div>Keep your brain and your face separate. Screens call the brain; the brain never draws buttons. This single rule keeps big projects manageable.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= STEPS ======================= -->
+  <section class="section section-alt" id="steps">
+    <div class="container">
+      <p class="section-label reveal">The Build</p>
+      <h2 class="section-title reveal">The 11 Steps — From Empty Folder to Live App</h2>
+      <p class="section-desc reveal">This is the exact journey. Each step shows the code, the concept, and the <em>why</em>.</p>
+
+      <div class="steps-list">
+
+        <!-- STEP 1 -->
+        <article class="step reveal">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <div><h3>Setup — Tools &amp; Project</h3><p>You need 3 things installed: Node.js (lets JavaScript run on your computer), npm (installs libraries), VS Code (a free code editor).</p></div>
+          </div>
+          <div class="step-body">
+            <pre class="code-block"><code><span class="cmt"># terminal commands</span>
+<span class="pmt">$</span> npm create vite@latest trinetra
+<span class="pmt">$</span> cd trinetra
+<span class="pmt">$</span> npm install
+<span class="pmt">$</span> npm run dev   <span class="cmt"># starts the app</span></code></pre>
+            <div class="why-box"><b>Why Vite?</b> It starts a dev server in milliseconds and produces a tiny optimized build for the web.</div>
+          </div>
+        </article>
+
+        <!-- STEP 2 -->
+        <article class="step reveal">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <div><h3>Types — The Blueprint (types.ts)</h3><p>Before writing any logic, we define exactly what each piece of data looks like. This is the app's contract.</p></div>
+          </div>
+          <div class="step-body">
+            <pre class="code-block"><code><span class="kw">type</span> LanguageCode = <span class="str">'en'</span> | <span class="str">'hi'</span> | <span class="str">'mr'</span>;
+
+<span class="kw">interface</span> LocalizedText {
+  en: <span class="kw">string</span>;  <span class="cmt">// English</span>
+  hi: <span class="kw">string</span>;  <span class="cmt">// हिन्दी</span>
+  mr: <span class="kw">string</span>;  <span class="cmt">// मराठी</span>
+}
+
+<span class="kw">interface</span> ObjectKnowledge {
+  className: <span class="kw">string</span>;
+  names: LocalizedText;
+  description: LocalizedText;
+  usage: LocalizedText[];
+  safety: LocalizedText;
+  funFact: LocalizedText;
+  color: <span class="kw">string</span>;
+  shape: ModelShape;
+}</code></pre>
+            <div class="why-box"><b>Why types are powerful:</b> they catch bugs at compile time, give autocomplete in VS Code, and document the code for anyone who reads it.</div>
+          </div>
+        </article>
+
+        <!-- STEP 3 -->
+        <article class="step reveal">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <div><h3>The AI — recognition.ts</h3><p>The heart of the app. We use a pre-trained model (COCO-SSD) that detects 80 everyday objects. It runs in the browser via TensorFlow.js.</p></div>
+          </div>
+          <div class="step-body">
+            <pre class="code-block"><code><span class="kw">import</span> * <span class="kw">as</span> tf <span class="kw">from</span> <span class="str">'@tensorflow/tfjs'</span>;
+<span class="kw">import</span> * <span class="kw">as</span> cocoSsd <span class="kw">from</span>
+  <span class="str">'@tensorflow-models/coco-ssd'</span>;
+
+<span class="kw">let</span> modelPromise = <span class="kw">null</span>;
+
+<span class="kw">function</span> loadModel() {
+  <span class="kw">if</span> (!modelPromise) {
+    modelPromise = cocoSsd.load({
+      base: <span class="str">'lite_mobilenet_v2'</span>, <span class="cmt">// fast</span>
+    });
+  }
+  <span class="kw">return</span> modelPromise;
+}
+
+<span class="kw">export async function</span> detectObjects(image) {
+  <span class="kw">const</span> model = <span class="kw">await</span> loadModel();
+  <span class="kw">const</span> preds = <span class="kw">await</span> model.detect(image);
+  <span class="kw">return</span> preds
+    .sort(<span class="fn">(a, b)</span> => b.score - a.score)
+    .map(<span class="fn">(p)</span> => ({
+      className: p.class,
+      score: p.score,   <span class="cmt">// confidence 0-1</span>
+      bbox: p.bbox,     <span class="cmt">// position in photo</span>
+    }));
+}</code></pre>
+            <div class="why-box"><b>Why on-device?</b> Privacy by design — the photo never leaves the phone. The lite model keeps it fast on normal phones, and lazy-loading keeps the app opening instantly.</div>
+          </div>
+        </article>
+
+        <!-- STEP 4 -->
+        <article class="step reveal">
+          <div class="step-head">
+            <span class="step-num">4</span>
+            <div><h3>Knowledge Base — knowledgeBase.ts</h3><p>For every object we store: name, description, usage steps, safety note and fun fact — hand-written in all 3 languages.</p></div>
+          </div>
+          <div class="step-body">
+            <pre class="code-block"><code><span class="cmt">// Example entry for 'bottle'</span>
+<span class="kw">const</span> knowledgeBase = {
+  <span class="str">'bottle'</span>: {
+    className: <span class="str">'bottle'</span>,
+    names: {
+      en: <span class="str">'Bottle'</span>,
+      hi: <span class="str">'बोतल'</span>,
+      mr: <span class="str">'बाटली'</span>,
+    },
+    description: {
+      en: <span class="str">'A container used to store and
+            pour liquids...'</span>,
+      hi: <span class="str">'तरल पदार्थ रखने के लिए
+            एक कंटेनर...'</span>,
+      mr: <span class="str">'द्रव साठवण्यासाठी
+            वापरले जाणारे भांडे...'</span>,
+    },
+    usage: [ <span class="cmt">/* steps in 3 langs */</span> ],
+    safety: { <span class="cmt">/* note */</span> },
+    funFact: { <span class="cmt">/* fact */</span> },
+    color: <span class="str">'#3b82f6'</span>,
+    shape: <span class="str">'bottle'</span>,
+  },
+  <span class="cmt">// ... 20+ objects</span>
+};</code></pre>
+            <div class="why-box"><b>Why hand-written?</b> Better quality than auto-translation, with a safe fallback for unknown objects so the app never crashes.</div>
+          </div>
+        </article>
+
+        <!-- STEP 5 -->
+        <article class="step reveal">
+          <div class="step-head">
+            <span class="step-num">5</span>
+            <div><h3>3D Models — modelBuilder.ts + Three.js</h3><p>We don't download 3D files — we build each model from mathematical shapes (procedural generation).</p></div>
+          </div>
+          <div class="step-body">
+            <pre class="code-block"><code><span class="kw">import</span> * <span class="kw">as</span> THREE <span class="kw">from</span> <span class="str">'three'</span>;
+
+<span class="kw">function</span> buildBottle(color) {
+  <span class="kw">const</span> group = <span class="kw">new</span> THREE.Group();
+  <span class="kw">const</span> body = <span class="kw">new</span> THREE.Mesh(
+    <span class="kw">new</span> THREE.CylinderGeometry(1, 1, 3, 32),
+    <span class="kw">new</span> THREE.MeshStandardMaterial({ color })
+  );
+  group.add(body);
+  <span class="cmt">// neck, cap, ...</span>
+  <span class="kw">return</span> group;
+}
+
+<span class="cmt">// ~30 shape builders: cup, chair,</span>
+<span class="cmt">// phone, banana, car, dog...</span></code></pre>
+            <div class="why-box"><b>Why Three.js?</b> It's the easiest way to make interactive 3D in the browser. OrbitControls gives drag-to-rotate and scroll-to-zoom for free.</div>
+          </div>
+        </article>
+
+        <!-- STEP 6 -->
+        <article class="step reveal">
+          <div class="step-head">
+            <span class="step-num">6</span>
+            <div><h3>Multi-Language + Voice — i18n.ts &amp; tts.ts</h3><p>One tap switches the entire app between English, Hindi and Marathi — and reads results aloud.</p></div>
+          </div>
+          <div class="step-body">
+            <pre class="code-block"><code><span class="cmt">// i18n.ts — translation helper</span>
+<span class="kw">export function</span> t(
+  text: LocalizedText,
+  lang: LanguageCode
+): <span class="kw">string</span> {
+  <span class="kw">return</span> text[lang] ?? text.en; <span class="cmt">// fallback</span>
+}
+
+<span class="cmt">// tts.ts — voice</span>
+<span class="kw">export function</span> speak(text: <span class="kw">string</span>, lang: <span class="kw">string</span>) {
+  <span class="kw">const</span> u = <span class="kw">new</span> SpeechSynthesisUtterance(text);
+  u.lang = lang; <span class="cmt">// 'hi-IN' | 'mr-IN' | 'en-IN'</span>
+  speechSynthesis.speak(u);
+}</code></pre>
+            <div class="why-box"><b>Why built-in APIs?</b> Web Speech is free, needs no account, and reads Hindi/Marathi natively. The <b>LanguageSelector</b> component re-renders every screen with the new language.</div>
+          </div>
+        </article>
+
+        <!-- STEP 7 -->
+        <article class="step reveal">
+          <div class="step-head">
+            <span class="step-num">7</span>
+            <div><h3>PWA — Offline + Installable</h3><p>A service worker caches the whole app on first visit. After that, TriNetra works with zero internet — like a native app.</p></div>
+          </div>
+          <div class="step-body">
+            <pre class="code-block"><code><span class="cmt">// manifest.webmanifest — makes it installable</span>
+{
+  <span class="str">"name"</span>: <span class="str">"TriNetra"</span>,
+  <span class="str">"display"</span>: <span class="str">"standalone"</span>,
+  <span class="str">"start_url"</span>: <span class="str">"./"</span>
+}
+
+<span class="cmt">// scripts/generate-sw.mjs — auto-builds sw.js</span>
+<span class="cmt">// after each build with the EXACT file list.</span>
+<span class="cmt">// Strategy: cache-first → network fallback →</span>
+<span class="cmt">// offline fallback to index.html (never crash).</span></code></pre>
+            <div class="why-box"><b>Why PWA?</b> A school demo can fail at the worst moment — bad Wi-Fi. Offline support means the demo never depends on internet.</div>
+          </div>
+        </article>
+
+        <!-- STEP 8 -->
+        <article class="step reveal">
+          <div class="step-head">
+            <span class="step-num">8</span>
+            <div><h3>Storage — History &amp; Stats</h3><p>Every scan is saved on-device with localStorage. We store only the <em>result</em>, never the photo — privacy by design.</p></div>
+          </div>
+          <div class="step-body">
+            <pre class="code-block"><code><span class="cmt">// history.ts</span>
+<span class="kw">const</span> KEY = <span class="str">'trinetra-history'</span>;
+
+<span class="kw">export function</span> saveToHistory(entry) {
+  <span class="kw">const</span> list = loadHistory();
+  <span class="kw">const</span> next = [entry, ...list].slice(0, MAX);
+  localStorage.setItem(KEY, JSON.stringify(next));
+  <span class="kw">return</span> next;
+}
+
+<span class="kw">export function</span> scanCount() {
+  <span class="cmt">// total objects ever scanned</span>
+}
+
+<span class="kw">export function</span> classCounts(entries) {
+  <span class="cmt">// per-object counts for the stats chart</span>
+}</code></pre>
+            <div class="why-box"><b>Why localStorage?</b> Simple, instant, survives page reloads, and keeps all data on the user's device — no account, no cloud.</div>
+          </div>
+        </article>
+
+        <!-- STEP 9 -->
+        <article class="step reveal">
+          <div class="step-head">
+            <span class="step-num">9</span>
+            <div><h3>The Screens — 10 Components</h3><p>The user interface is built from reusable building blocks. App.tsx decides which screen to show — a simple state machine.</p></div>
+          </div>
+          <div class="step-body">
+            <div class="chip-grid">
+              <span class="chip">HomeScreen</span><span class="chip">CameraScreen</span>
+              <span class="chip">LiveDetectScreen</span><span class="chip">AnalyzingScreen</span>
+              <span class="chip">ResultScreen</span><span class="chip">ModelViewer3D</span>
+              <span class="chip">UsageGuide</span><span class="chip">Quiz</span>
+              <span class="chip">HistoryScreen</span><span class="chip">StatsScreen</span>
+              <span class="chip">ScienceScreen</span><span class="chip">VoiceNarration</span>
+            </div>
+            <div class="why-box"><b>Why components?</b> Each one is a self-contained piece. The Quiz doesn't know about the Camera — they just plug into App.tsx. Reusable, testable, replaceable.</div>
+          </div>
+        </article>
+
+        <!-- STEP 10 -->
+        <article class="step reveal">
+          <div class="step-head">
+            <span class="step-num">10</span>
+            <div><h3>Testing — Prove It Works</h3><p>Playwright automates a real Chrome browser to click through the whole app and verify every feature.</p></div>
+          </div>
+          <div class="step-body">
+            <pre class="code-block"><code><span class="cmt"># tests/test_e2e.py — 18 checks</span>
+home → science → camera → upload →
+analyze → 3D canvas → usage guide →
+Hindi → Marathi → voice → quiz →
+sample photo → history → stats
+
+<span class="cmt"># tests/test_offline.py</span>
+turn OFF the internet →
+app must still load from cache
+
+<span class="pmt">$</span> python tests/test_e2e.py
+<span class="ok">ALL TESTS PASSED — zero console errors!</span></code></pre>
+            <div class="why-box"><b>Why test automatically?</b> Before a live demo you want certainty. 18 checks pass every single time, and the console is watched for hidden errors.</div>
+          </div>
+        </article>
+
+        <!-- STEP 11 -->
+        <article class="step reveal">
+          <div class="step-head">
+            <span class="step-num">11</span>
+            <div><h3>Deploy — Free Hosting on GitHub Pages</h3><p>Git saves every version of the code. GitHub stores it. GitHub Pages serves the built app at a free URL.</p></div>
+          </div>
+          <div class="step-body">
+            <pre class="code-block"><code><span class="pmt">$</span> npm run build          <span class="cmt"># → creates dist/</span>
+<span class="pmt">$</span> git init
+<span class="pmt">$</span> git add -A
+<span class="pmt">$</span> git commit -m <span class="str">"v1"</span>
+<span class="pmt">$</span> gh repo create trinetra --push
+<span class="pmt">$</span> git checkout --orphan gh-pages
+<span class="pmt">$</span> git push origin gh-pages
+<span class="cmt"># Live → https://rushikesh-001.github.io/trinetra/</span></code></pre>
+            <div class="why-box"><b>Why GitHub Pages?</b> It's free, fast, and perfect for school projects. One command makes your app public to the whole world.</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= DEEP AI ======================= -->
+  <section class="section" id="deep-ai">
+    <div class="container">
+      <p class="section-label reveal">The Upgrade — Top-Class AI</p>
+      <h2 class="section-title reveal">Deep AI — From "Laptop" to "MacBook Pro"</h2>
+      <p class="section-desc reveal">COCO-SSD knows <b>80 broad classes</b> — it can say "laptop" but not <em>which</em> laptop. The Deep AI layer fixes that with <b>CLIP zero-shot classification</b>: a vision-language model that compares the photo against any text description. Tell it "Apple MacBook Pro with aluminum body" and it scores the match.</p>
+
+      <div class="deep-arch reveal">
+        <div class="deep-layer">
+          <span class="deep-layer-num">1</span>
+          <div>
+            <h4>COCO-SSD — Fast Detect</h4>
+            <p>80 classes · instant · offline · always available</p>
+          </div>
+        </div>
+        <div class="deep-arrow">↓</div>
+        <div class="deep-layer">
+          <span class="deep-layer-num">2</span>
+          <div>
+            <h4>CLIP — Zero-Shot Fine-Grained</h4>
+            <p>Compare photo vs. text prompts → brands, breeds, models, types</p>
+          </div>
+        </div>
+        <div class="deep-arrow">↓</div>
+        <div class="deep-layer deep-result">
+          <h4>Result</h4>
+          <p>German Shepherd 57% · MacBook Pro 23% · Smart TV 43% · Red Apple 64%</p>
+        </div>
+      </div>
+
+      <div class="deep-why-grid">
+        <div class="deep-why reveal">
+          <span class="deep-why-icon">🎯</span>
+          <h3>Zero-shot means it never stops learning</h3>
+          <p>With CLIP, labels are <b>text</b> — not fixed classes. Add a new prompt and the app can recognize a brand-new thing without retraining. That's why the count is "∞".</p>
+        </div>
+        <div class="deep-why reveal">
+          <span class="deep-why-icon">⚡</span>
+          <h3>Lazy-loaded & graceful</h3>
+          <p>The ~150 MB model downloads <b>only when you tap "Run Deep AI"</b>. If the network fails, the app quietly falls back to basic AI — it never crashes.</p>
+        </div>
+        <div class="deep-why reveal">
+          <span class="deep-why-icon">🔒</span>
+          <h3>Still 100% private</h3>
+          <p>CLIP runs in the browser via WebAssembly/WebGPU. The photo is compared against text prompts <b>on your device</b> — it never leaves.</p>
+        </div>
+      </div>
+
+      <div class="deep-code reveal">
+        <pre class="code-block"><code><span class="cmt">// deepAI.ts — the top-class layer (lazy-loaded)</span>
+<span class="kw">async function</span> getPipeline() {
+  <span class="kw">const</span> { pipeline } = <span class="kw">await import</span>(<span class="str">'@huggingface/transformers'</span>);
+  <span class="kw">return</span> pipeline(<span class="str">'zero-shot-image-classification'</span>,
+    <span class="str">'Xenova/clip-vit-base-patch32'</span>); <span class="cmt">// ~150MB, once</span>
+}
+
+<span class="cmt">// deepKnowledge.ts — "every single thing on the planet"</span>
+<span class="kw">const</span> FINE_GRAINED = {
+  laptop: [ <span class="cmt">// prompts CLIP matches against</span>
+    { id: <span class="str">'macbook-pro'</span>, label: <span class="str">'MacBook Pro'</span>,
+      prompt: <span class="str">'Apple MacBook Pro laptop with aluminum body'</span> },
+    { id: <span class="str">'gaming-laptop'</span>, label: <span class="str">'Gaming Laptop'</span>,
+      prompt: <span class="str">'gaming laptop with RGB backlit keyboard'</span> },
+    <span class="cmt">// ... 11 laptop types, 16 dog breeds, phones, TVs, chairs…</span>
+  ],
+};</code></pre>
+        <div class="why-box"><b>Why CLIP instead of a bigger COCO model?</b> COCO-SSD is a fixed list of 80. CLIP matches against <em>unlimited text</em> — so the same app can one day recognize a Chihuahua, a Maserati, or a Monstera plant, just by adding prompts. That is "knowing every single thing on the planet".</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= RESULTS ======================= -->
+  <section class="section section-alt" id="results">
+    <div class="container">
+      <p class="section-label reveal">Proof</p>
+      <h2 class="section-title reveal">Real Results — Verified by Automated Tests</h2>
+      <p class="section-desc reveal">Every sample photo below was tested end-to-end in a real browser. Layer 1 gives the broad class, Layer 2 (Deep AI) gives the fine-grained answer.</p>
+      <div class="lang-table-wrap reveal">
+        <table class="lang-table">
+          <thead>
+            <tr><th>Sample photo</th><th>Layer 1 — COCO-SSD</th><th>Confidence</th><th>Layer 2 — Deep AI (CLIP)</th><th>Deep confidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="tech">🍌 Banana</td><td>Banana</td><td>92%</td><td>Cavendish Banana</td><td>—</td></tr>
+            <tr><td class="tech">🍶 Bottle</td><td>Bottle</td><td>95%</td><td>Water Bottle</td><td>—</td></tr>
+            <tr><td class="tech">🐕 Dog</td><td>Dog</td><td>94%</td><td><b>German Shepherd</b></td><td><b>57%</b></td></tr>
+            <tr><td class="tech">💻 Laptop</td><td>Laptop</td><td>86%</td><td><b>MacBook Pro</b></td><td><b>23%</b></td></tr>
+            <tr><td class="tech">📺 TV</td><td>TV</td><td>98%</td><td><b>Smart TV</b></td><td><b>43%</b></td></tr>
+            <tr><td class="tech">🍎 Apple</td><td>Apple</td><td>98%</td><td><b>Red Apple</b></td><td><b>64%</b></td></tr>
+            <tr><td class="tech">🪑 Chair</td><td>Chair</td><td>89%</td><td><b>Office Chair</b></td><td><b>37%</b></td></tr>
+            <tr><td class="tech">☕ Cup</td><td>Cup</td><td>97%</td><td>Coffee Mug</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout reveal">
+        <span class="callout-icon">🧪</span>
+        <div><b>Verified:</b> 14/14 sample photos detect their true class (Layer 1) · 18/18 E2E checks pass · 0 console errors · PWA offline test passes.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FAQ ======================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <p class="section-label reveal">Questions</p>
+      <h2 class="section-title reveal">Frequently Asked Questions</h2>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>Does TriNetra need internet?</summary>
+          <div class="faq-body"><p>The core app (detection, 3D, knowledge, voice) works <b>fully offline</b> after the first visit — the service worker caches everything. Only the optional <b>Deep AI</b> button needs internet on its first run to download the CLIP model (~150 MB, once).</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can it recognize people / faces?</summary>
+          <div class="faq-body"><p>It detects "person" as an object and can say whether the person looks like an adult, child, athlete, etc. It does <b>not</b> do facial recognition — by design, to keep privacy absolute.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How accurate is it really?</summary>
+          <div class="faq-body"><p>Layer 1 (COCO-SSD) hits 86–99% confidence on clean photos. Layer 2 (CLIP) is a softmax comparison, so scores are lower (20–70%) but it answers a much harder question — "which kind?" That's normal and expected for fine-grained AI.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Why three languages (EN / HI / MR)?</summary>
+          <div class="faq-body"><p>TriNetra was built for Indian classrooms. A single LanguageSelector component re-renders every screen, and the Web Speech API reads explanations aloud in the correct accent. Adding a 4th language means adding translations — the architecture already supports it.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I add more objects?</summary>
+          <div class="faq-body"><p>Yes, two ways: (1) add an entry to <b>knowledgeBase.ts</b> with a shape, or (2) add a text prompt to <b>deepKnowledge.ts</b> — Deep AI will instantly recognize it with zero retraining. That's the power of zero-shot.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is my photo uploaded anywhere?</summary>
+          <div class="faq-body"><p><b>Never.</b> Both AI models run inside the browser. The only network requests are downloading the model files themselves (from Hugging Face CDN), never your photos.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Why does Deep AI download 150 MB once?</summary>
+          <div class="faq-body"><p>CLIP needs a vision encoder + text encoder to compare images with words. It's a real transformer model — bigger than COCO's tiny mobile detector. It's lazy-loaded so you only pay that cost if you want the fine-grained answer, and it's cached afterwards.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can this run on a school PC without admin rights?</summary>
+          <div class="faq-body"><p>Yes — it's a website. Open the URL in Chrome/Edge and it works. Building it yourself needs Node.js + VS Code (installable without admin on most systems, or ask the lab teacher for help).</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PRIVACY ======================= -->
+  <section class="section" id="privacy">
+    <div class="container">
+      <p class="section-label reveal">The Superpower</p>
+      <h2 class="section-title reveal">Privacy by Design</h2>
+      <div class="privacy-grid">
+        <div class="privacy-card reveal">
+          <span class="privacy-icon">🚫</span>
+          <h3>No Server</h3>
+          <p>The AI model lives in the browser. Your photo never gets uploaded anywhere.</p>
+        </div>
+        <div class="privacy-card reveal">
+          <span class="privacy-icon">🔑</span>
+          <h3>No Account</h3>
+          <p>Nothing to sign up for. No passwords, no emails, no tracking cookies.</p>
+        </div>
+        <div class="privacy-card reveal">
+          <span class="privacy-icon">📴</span>
+          <h3>Works Offline</h3>
+          <p>No internet needed after first load — private by default, everywhere.</p>
+        </div>
+        <div class="privacy-card reveal">
+          <span class="privacy-icon">🗂️</span>
+          <h3>Local History</h3>
+          <p>Scan history stays on your device and never stores the actual photos.</p>
+        </div>
+      </div>
+      <div class="quote reveal">
+        <p>"Where does my photo go?" — <b>Nowhere.</b> That is the wow point of TriNetra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SUMMARY ======================= -->
+  <section class="section section-alt" id="summary">
+    <div class="container">
+      <p class="section-label reveal">Recap</p>
+      <h2 class="section-title reveal">What You Learned — Full Checklist</h2>
+      <div class="checklist reveal">
+        <div class="check-item"><span class="check-box">✓</span><div><b>Core web base</b><p>HTML, CSS, JavaScript/TypeScript — the three languages behind every web app.</p></div></div>
+        <div class="check-item"><span class="check-box">✓</span><div><b>Types as blueprint</b><p>Designing data contracts before writing logic — the pro way.</p></div></div>
+        <div class="check-item"><span class="check-box">✓</span><div><b>On-device AI</b><p>TensorFlow.js + COCO-SSD: 80 classes, no server, no uploads.</p></div></div>
+        <div class="check-item"><span class="check-box">✓</span><div><b>Knowledge base</b><p>Hand-written descriptions in 3 languages with safe fallbacks.</p></div></div>
+        <div class="check-item"><span class="check-box">✓</span><div><b>Procedural 3D</b><p>Three.js builds rotatable models from mathematical shapes.</p></div></div>
+        <div class="check-item"><span class="check-box">✓</span><div><b>Voice + languages</b><p>Web Speech API reads EN / HI / MR aloud, one tap to switch.</p></div></div>
+        <div class="check-item"><span class="check-box">✓</span><div><b>PWA offline</b><p>Service worker caches everything — demo-proof against bad Wi-Fi.</p></div></div>
+        <div class="check-item"><span class="check-box">✓</span><div><b>History & stats</b><p>localStorage saves scan counts privately.</p></div></div>
+        <div class="check-item"><span class="check-box">✓</span><div><b>Component architecture</b><p>11 reusable screens connected by a simple state machine.</p></div></div>
+        <div class="check-item"><span class="check-box">✓</span><div><b>Automated testing</b><p>Playwright: 18 E2E checks, offline test, zero console errors.</p></div></div>
+        <div class="check-item"><span class="check-box">✓</span><div><b>Free deployment</b><p>GitHub Pages serves the live app — free forever.</p></div></div>
+        <div class="check-item check-deep"><span class="check-box">✦</span><div><b>Deep AI (bonus level)</b><p>CLIP zero-shot: fine-grained brands, breeds, models — "every single thing on the planet."</p></div></div>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-card reveal"><b>01</b><p>Setup tools (Node, npm, VS Code)</p></div>
+        <div class="summary-card reveal"><b>02</b><p>Define types (types.ts)</p></div>
+        <div class="summary-card reveal"><b>03</b><p>Build AI engine (recognition.ts)</p></div>
+        <div class="summary-card reveal"><b>04</b><p>Write knowledge base (3 languages)</p></div>
+        <div class="summary-card reveal"><b>05</b><p>Build 3D models (Three.js)</p></div>
+        <div class="summary-card reveal"><b>06</b><p>Add languages + voice</p></div>
+        <div class="summary-card reveal"><b>07</b><p>Make it a PWA (offline)</p></div>
+        <div class="summary-card reveal"><b>08</b><p>Add history + stats (localStorage)</p></div>
+        <div class="summary-card reveal"><b>09</b><p>Build the screens (components)</p></div>
+        <div class="summary-card reveal"><b>10</b><p>Test automatically (Playwright)</p></div>
+        <div class="summary-card reveal"><b>11</b><p>Deploy free (GitHub Pages)</p></div>
+        <div class="summary-card summary-deep reveal"><b>12</b><p>Add Deep AI (CLIP zero-shot) 🧠</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-logo">🧿 TriNetra</p>
+      <p class="footer-tag">Every object has a story. See it in 3D.</p>
+      <a class="btn btn-primary" href="https://rushikesh-001.github.io/trinetra/" target="_blank" rel="noopener">Try the Live App</a>
+      <p class="footer-note">Built step by step, without shortcuts · Made with ❤️ by Rushikesh with Suzume</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <script src="./script.js"></script>
+</body>
+</html>

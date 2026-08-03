@@ -1,0 +1,53 @@
+🧿 *TriNetra (त्रिनेत्र) — See Beyond*
+*AI Photo Analyzer • 3D • 3 Languages*
+
+━━━━━━━━━━━━━━━━━━━━
+🌐 *LIVE DEMO:*
+https://rushikesh-001.github.io/trinetra/
+
+━━━━━━━━━━━━━━━━━━━━
+📖 *WHAT IT DOES:*
+Take a photo of ANY object → AI recognizes it in the browser → you see a 3D model + full explanation in English / हिन्दी / मराठी with usage guide, safety tips, fun facts, voice narration and a quiz.
+
+━━━━━━━━━━━━━━━━━━━━
+⚙️ *FEATURES (18 verified):*
+1. 📸 Photo capture + upload + 14 sample photos
+2. 🤖 Real AI (TensorFlow.js COCO-SSD) — runs 100% ON-DEVICE
+3. 🧊 Rotatable 3D model (Three.js)
+4. 🗣️ English / हिन्दी / मराठी
+5. 🔊 Voice narration (Web Speech API)
+6. 🎯 Quiz mode
+7. 📚 History (saved on device)
+8. 🔢 Scan counter
+9. 🔬 "How it works" science page
+10. 🎯 AI Vision detection box
+11. 📹 LIVE camera AI detection
+12. 🏆 Stats dashboard
+13. 📄 Printable flyer + QR code
+14. 📴 PWA — works OFFLINE, installable
+
+━━━━━━━━━━━━━━━━━━━━
+🔒 *PRIVACY:*
+Photo NEVER leaves the device. No account. No tracking. AI runs in the browser.
+
+━━━━━━━━━━━━━━━━━━━━
+🔧 *TECH STACK (languages used):*
+• React + TypeScript (frontend)
+• TensorFlow.js + COCO-SSD (AI recognition)
+• Three.js (3D models)
+• Web Speech API (voice)
+• HTML5 / CSS3 (design system)
+• Vite (build tool)
+• Node.js + npm (tooling)
+• Git + GitHub Pages (hosting)
+
+━━━━━━━━━━━━━━━━━━━━
+✅ *QUALITY:*
+• npm run build — zero errors
+• 18 automated browser tests (Playwright) — ALL PASS
+• PWA offline test — PASS
+
+━━━━━━━━━━━━━━━━━━━━
+🎓 *Perfect for school/college AI project demo!*
+
+*Made by Rushikesh with Suzume 🧿*

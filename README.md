@@ -36,6 +36,19 @@ the first visit (PWA).
     recognized in real time with on-screen boxes.
 13. **🏆 Stats dashboard** — total scans, most-detected object, bar breakdown.
 14. **📄 Printable flyer** — `flyer.html` + QR code of the live URL (in `dist/`).
+15. **🧠 Deep AI** — one tap on "Run Deep AI" loads a **CLIP zero-shot model**
+    (`@huggingface/transformers`, runs 100% locally via WebGPU/WASM) that gives
+    fine-grained IDs — e.g. Dog → *German Shepherd*, Laptop → *MacBook Pro*,
+    Apple → *Red Apple*. Gracefully falls back if the model can't load.
+16. **✨ Premium redesign** — hero + bento feature grid home, confidence badge,
+    photo with AI detection box, and 3D models that **sit on the ground** (PBR
+    lighting + contact shadow) instead of floating.
+17. **📚 Tutorial website** — "How to Build TriNetra Without AI" at
+    `https://rushikesh-001.github.io/trinetra/tutorial/` — an 11-step teaching
+    guide with Deep AI section, real results table, FAQ and a "what you learned"
+    checklist.
+18. **📊 Teaching pack** — `TriNetra-How-To-Build.pptx` (23 slides) + ready-to-send
+    WhatsApp message files.
 
 ---
 
@@ -98,6 +111,8 @@ trinetra/
 │   ├── index.css              → Global design system (dark glassmorphism)
 │   ├── core/                  → 🧠 Logic that doesn't touch the screen
 │   │   ├── recognition.ts     → 🤖 AI engine (TensorFlow + COCO-SSD, lazy-loaded)
+│   │   ├── deepAI.ts          → 🧠 CLIP zero-shot fine-grained recognition
+│   │   ├── deepKnowledge.ts   → 📚 Deep-AI fine-grained object knowledge
 │   │   ├── knowledgeBase.ts   → 📚 Object knowledge in 3 languages (20+ objects)
 │   │   ├── modelBuilder.ts    → 🧊 Procedural 3D model construction
 │   │   ├── i18n.ts            → 🌐 Language helpers (en/hi/mr)
@@ -114,6 +129,7 @@ trinetra/
 │       ├── Quiz.tsx           → 🎯 Learning quiz
 │       ├── HistoryScreen.tsx  → 📚 Past scans
 │       ├── ScienceScreen.tsx  → 🔬 "How it works" for teachers
+│       ├── DeepAIPanel.tsx    → 🧠 "Run Deep AI" fine-grained panel
 │       ├── VoiceNarration.tsx → 🔊 Speak/stop button
 │       └── LanguageSelector.tsx → 🌐 Language switch
 └── tests/
