@@ -10,6 +10,7 @@
 import { useMemo, useState } from 'react'
 import { CheckCircle2, XCircle, RotateCcw } from 'lucide-react'
 import { t } from '../core/i18n'
+import { knowledgeBase } from '../core/knowledgeBase'
 import type { LanguageCode, ObjectKnowledge } from '../types'
 
 interface Props {
@@ -21,6 +22,16 @@ interface Question {
   prompt: string
   options: string[]
   answerIndex: number
+}
+
+/** Fisher–Yates shuffle (returns a new array). */
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
 }
 
 export default function Quiz({ knowledge, language }: Props) {
@@ -37,22 +48,33 @@ export default function Quiz({ knowledge, language }: Props) {
     const L = (en: string, hi: string, mr: string) =>
       language === 'mr' ? mr : language === 'hi' ? hi : en
 
+    // Plausible distractor names from OTHER real objects (not absurd phrases).
+    const otherNames = Object.values(knowledgeBase)
+      .filter((k) => k.className !== knowledge.className)
+      .map((k) => t(k.names, language))
+    const pool = shuffle(otherNames).slice(0, 4)
+    const nameDistractors = pool.length >= 2 ? pool : [L('A vehicle', 'एक वाहन', 'एक वाहन'), L('A tool', 'एक औज़ार', 'एक साधन')]
+
+    // Plausible distractor descriptions from other objects.
+    const otherDescs = Object.values(knowledgeBase)
+      .filter((k) => k.className !== knowledge.className)
+      .map((k) => t(k.description, language))
+    const descPool = shuffle(otherDescs).slice(0, 3)
+    const descDistractors = descPool.length >= 2 ? descPool : [L('This is a made-up fact', 'यह एक बनावटी तथ्य है', 'हे एक बनावट तथ्य आहे'), L('Nothing here is correct', 'यहां कुछ भी सही नहीं है', 'येथे काहीही बरोबर नाही')]
+
+    const build = (prompt: string, correct: string, distractors: string[]): Question => {
+      const options = shuffle([correct, ...distractors.slice(0, 3)])
+      return { prompt, options, answerIndex: options.indexOf(correct) }
+    }
+
     return [
-      {
-        prompt: L('What object is this?', 'यह कौन सी वस्तु है?', 'ही कोणती वस्तू आहे?'),
-        options: [name, L('A vehicle', 'एक वाहन', 'एक वाहन'), L('A tool', 'एक औज़ार', 'एक साधन')],
-        answerIndex: 0,
-      },
-      {
-        prompt: L('What is the first step to use it?', 'इसे उपयोग करने का पहला चरण क्या है?', 'ते वापरण्याची पहिली पायरी काय आहे?'),
-        options: [firstStep, L('Throw it away', 'इसे फेंक दें', 'ते फेकून द्या'), L('Ignore it', 'इसे अनदेखा करें', 'त्याकडे दुर्लक्ष करा')],
-        answerIndex: 0,
-      },
-      {
-        prompt: L('Which statement is true?', 'कौन सा कथन सही है?', 'कोणते विधान बरोबर आहे?'),
-        options: [desc, L('This is a made-up fact', 'यह एक बनावटी तथ्य है', 'हे एक बनावट तथ्य आहे'), L('Nothing here is correct', 'यहां कुछ भी सही नहीं है', 'येथे काहीही बरोबर नाही')],
-        answerIndex: 0,
-      },
+      build(L('What object is this?', 'यह कौन सी वस्तु है?', 'ही कोणती वस्तू आहे?'), name, nameDistractors),
+      build(
+        L('What is the first step to use it?', 'इसे उपयोग करने का पहला चरण क्या है?', 'ते वापरण्याची पहिली पायरी काय आहे?'),
+        firstStep,
+        [L('Throw it away', 'इसे फेंक दें', 'ते फेकून द्या'), L('Ignore it', 'इसे अनदेखा करें', 'त्याकडे दुर्लक्ष करा'), L('Hide it somewhere', 'इसे कहीं छिपा दें', 'ते कुठेतरी लपवा')],
+      ),
+      build(L('Which statement is true?', 'कौन सा कथन सही है?', 'कोणते विधान बरोबर आहे?'), desc, descDistractors),
     ]
   }, [knowledge, language])
 

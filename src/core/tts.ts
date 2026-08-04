@@ -52,6 +52,11 @@ export function stopSpeaking(): void {
 /** Preload voices (some browsers load them asynchronously). */
 export function warmUpVoices(): void {
   if ('speechSynthesis' in window) {
+    // Fetch immediately AND re-fetch when voices finish loading, so Hindi /
+    // Marathi voices are actually picked instead of silently falling back.
     window.speechSynthesis.getVoices()
+    window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+      window.speechSynthesis.getVoices()
+    }, { once: true })
   }
 }

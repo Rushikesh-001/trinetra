@@ -52,7 +52,11 @@ export default function HistoryScreen({ language, entries, onClose, onOpen, onCl
         <div className="history-list">
           {entries.map((e) => (
             <button key={e.id} type="button" className="history-item" onClick={() => onOpen(e)}>
-              <div className="history-emoji">🧿</div>
+              {e.thumbnail ? (
+                <img src={e.thumbnail} alt={historyName(e, language)} className="history-thumb" />
+              ) : (
+                <div className="history-emoji">🧿</div>
+              )}
               <div className="history-meta">
                 <span className="history-name">{historyName(e, language)}</span>
                 <span className="history-cat">

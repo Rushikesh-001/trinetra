@@ -907,6 +907,15 @@ button {
 .history-emoji {
   font-size: 26px;
 }
+.history-thumb {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid var(--panel-border);
+}
 .history-meta {
   flex: 1;
   display: flex;
@@ -1636,4 +1645,76 @@ button {
   font-size: 12px;
   color: rgba(255, 255, 255, 0.45);
   max-width: 300px;
+}
+
+/* ---------- 3D fallback (WebGL unavailable) ---------- */
+.model-viewer-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.18) 0%, transparent 60%),
+    var(--panel);
+  border: 1px dashed var(--panel-border);
+  border-radius: 16px;
+}
+.fallback-3d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 24px;
+  color: var(--text-dim);
+}
+.fallback-3d-icon {
+  font-size: 40px;
+  opacity: 0.8;
+  animation: camPulse 3s ease-in-out infinite;
+}
+.fallback-3d p {
+  margin: 0;
+  font-size: 13px;
+  max-width: 220px;
+  line-height: 1.5;
+}
+
+/* ---------- Global error boundary ---------- */
+.error-boundary {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(139, 92, 246, 0.2) 0%, transparent 55%),
+    var(--bg);
+  z-index: 9999;
+}
+.error-boundary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  max-width: 360px;
+  padding: 32px 28px;
+  border-radius: 20px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+.error-boundary-icon {
+  font-size: 44px;
+}
+.error-boundary-card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.error-boundary-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.5;
 }

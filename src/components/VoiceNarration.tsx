@@ -17,6 +17,8 @@ export default function VoiceNarration({ text, lang }: Props) {
   const [speaking, setSpeaking] = useState(false)
 
   const toggle = () => {
+    // Browsers without speechSynthesis should never throw — just do nothing.
+    if (!('speechSynthesis' in window)) return
     if (speaking) {
       stopSpeaking()
       setSpeaking(false)

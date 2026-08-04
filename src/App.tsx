@@ -15,8 +15,7 @@ import { useState } from 'react'
 import type { Detection, LanguageCode, ObjectKnowledge, Screen } from './types'
 import { getKnowledge } from './core/knowledgeBase'
 import { warmUpVoices } from './core/tts'
-import { loadHistory, saveToHistory, clearHistory, scanCount } from './core/history'
-import type { HistoryEntry } from './core/history'
+import { loadHistory, saveToHistory, clearHistory, scanCount, bumpCount, type HistoryEntry } from './core/history'
 import HomeScreen from './components/HomeScreen'
 import CameraScreen from './components/CameraScreen'
 import AnalyzingScreen from './components/AnalyzingScreen'
@@ -36,6 +35,12 @@ const detectObjects = async (img: HTMLImageElement): Promise<Detection[]> => {
   return recognition.detectObjects(img)
 }
 
+/** How confident (0..1) a detection must be before we count it as a real scan. */
+const MIN_SCORE = 0.3
+
+/** Analysis timeout — never let the "Analyzing" screen spin forever. */
+const ANALYZE_TIMEOUT_MS = 45_000
+
 export default function App() {
   const [screen, setScreen] = useState<Screen>('home')
   const [language, setLanguage] = useState<LanguageCode>('en')
@@ -47,18 +52,25 @@ export default function App() {
   const [count, setCount] = useState<number>(() => scanCount())
 
   /** Save the scan to History so the user can revisit it later. */
-  const rememberScan = (k: ObjectKnowledge, det: Detection | null) => {
+  const rememberScan = (k: ObjectKnowledge, det: Detection | null, thumb: string) => {
     const names = k.names
-    setHistory(saveToHistory({ objectClass: k.className, names, category: k.category }))
-    setCount(scanCount())
+    setHistory(saveToHistory({ objectClass: k.className, names, category: k.category, thumbnail: thumb }))
+    // Only bump the lifetime counter here — this is only ever called for
+    // confident scans (see analyzePhoto), so failed scans never inflate stats.
+    setCount(bumpCount())
     void det
   }
 
   /** Step 2: run AI detection on the photo. */
-  const analyzePhoto = async (img: HTMLImageElement) => {
+  const analyzePhoto = async (img: HTMLImageElement, thumb: string) => {
     setScreen('analyzing')
     try {
-      const detections = await detectObjects(img)
+      const detections = await Promise.race([
+        detectObjects(img),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error('timeout')), ANALYZE_TIMEOUT_MS),
+        ),
+      ])
       const top = detections[0] ?? null
       if (!top) {
         // No confident match — still show the generic knowledge so the app
@@ -66,14 +78,17 @@ export default function App() {
         setDetection(null)
         const k = getKnowledge('generic')
         setKnowledge(k)
-        rememberScan(k, null)
         setScreen('result')
         return
       }
       setDetection(top)
       const k = getKnowledge(top.className)
       setKnowledge(k)
-      rememberScan(k, top)
+      // Only record a REAL scan (confident detection) — failed/empty scans
+      // must NOT inflate the counter or pollute History.
+      if (top.score >= MIN_SCORE) {
+        rememberScan(k, top, thumb)
+      }
       setScreen('result')
     } catch (err) {
       // Absolute fallback: never crash, never show a blank screen.
@@ -81,14 +96,34 @@ export default function App() {
       setDetection(null)
       const k = getKnowledge('generic')
       setKnowledge(k)
-      rememberScan(k, null)
       setScreen('result')
     }
   }
 
+  /** Build a small thumbnail so History entries can show a photo preview. */
+  const makeThumbnail = (img: HTMLImageElement): string => {
+    try {
+      const maxDim = 160
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height))
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.max(1, Math.round(img.width * scale))
+      canvas.height = Math.max(1, Math.round(img.height * scale))
+      const ctx = canvas.getContext('2d')
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+        return canvas.toDataURL('image/jpeg', 0.7)
+      }
+    } catch {
+      /* ignore */
+    }
+    return ''
+  }
+
   /** Step 1: photo captured/uploaded → resize to a reasonable size → analyze. */
   const handlePhotoReady = (img: HTMLImageElement, dataUrl: string) => {
-    // Keep the displayed photo; resize the analyzed image for speed.
+    // Resize to a manageable size for speed, and — importantly — DISPLAY the
+    // SAME resized image we analyze. That way the AI's detection box aligns
+    // perfectly with the photo the user sees (fixes mis-scaled boxes).
     const maxDim = 800
     const canvas = document.createElement('canvas')
     const scale = Math.min(1, maxDim / Math.max(img.width, img.height))
@@ -97,15 +132,21 @@ export default function App() {
     const ctx = canvas.getContext('2d')
     if (ctx) {
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+      const resizedSrc = canvas.toDataURL('image/jpeg', 0.92)
+      const thumb = makeThumbnail(img)
       const resized = new Image()
       resized.onload = () => {
-        setPhotoUrl(dataUrl)
-        void analyzePhoto(resized)
+        setPhotoUrl(resizedSrc)
+        void analyzePhoto(resized, thumb)
       }
-      resized.src = canvas.toDataURL('image/jpeg', 0.92)
+      resized.onerror = () => {
+        setAnalysisError('Could not read that image. Please try another photo.')
+        setScreen('camera')
+      }
+      resized.src = resizedSrc
     } else {
       setPhotoUrl(dataUrl)
-      void analyzePhoto(img)
+      void analyzePhoto(img, makeThumbnail(img))
     }
   }
 
@@ -148,7 +189,11 @@ export default function App() {
     img.onload = () => {
       // Use the sample URL directly as the "photo" for display.
       setPhotoUrl(url)
-      void analyzePhoto(img)
+      void analyzePhoto(img, makeThumbnail(img))
+    }
+    img.onerror = () => {
+      setAnalysisError('Could not load that sample photo.')
+      setScreen('home')
     }
     img.src = url
   }
@@ -158,7 +203,7 @@ export default function App() {
     const k = getKnowledge(entry.objectClass)
     setKnowledge(k)
     setDetection(null)
-    setPhotoUrl('')
+    setPhotoUrl(entry.thumbnail ?? '')
     setScreen('result')
     void entry
   }

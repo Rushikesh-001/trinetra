@@ -29,6 +29,7 @@ export default function LiveDetectScreen({ language, onBack, onPhotoReady }: Pro
   const rafRef = useRef<number>(0)
   const runningRef = useRef(false)
   const lastRunRef = useRef(0)
+  const busyRef = useRef(false)
 
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
@@ -87,34 +88,60 @@ export default function LiveDetectScreen({ language, onBack, onPhotoReady }: Pro
     }
 
     const runDetection = async () => {
-      const video = videoRef.current
-      const canvas = canvasRef.current
-      if (!video || !canvas || video.videoWidth === 0) return
-      const ctx = canvas.getContext('2d')
-      if (!ctx) return
-
-      canvas.width = video.videoWidth
-      canvas.height = video.videoHeight
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
-
+      // Guard: never run overlapping inferences — on slow devices this would
+      // queue up and burn CPU while showing stale, flickering boxes.
+      if (busyRef.current) return
+      busyRef.current = true
       try {
+        const video = videoRef.current
+        const canvas = canvasRef.current
+        if (!video || !canvas || video.videoWidth === 0) return
+        const ctx = canvas.getContext('2d')
+        if (!ctx) return
+
+        // Draw the video into the canvas using the SAME cover-crop the CSS
+        // applies to the <video> element, so boxes align with what the user
+        // sees. We render at the canvas element's displayed size.
+        const vw = video.videoWidth
+        const vh = video.videoHeight
+        const stage = canvas.parentElement
+        const cw = stage ? stage.clientWidth : vw
+        const ch = stage ? stage.clientHeight : vh
+        canvas.width = cw
+        canvas.height = ch
+
+        // cover math: scale so the video fills the canvas, cropping overflow
+        const scale = Math.max(cw / vw, ch / vh)
+        const dw = vw * scale
+        const dh = vh * scale
+        const dx = (cw - dw) / 2
+        const dy = (ch - dh) / 2
+        ctx.drawImage(video, dx, dy, dw, dh)
+
         const recognition = await import('../core/recognition')
         const detections = await recognition.detectObjects(canvas)
-        // Redraw the frame + boxes.
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
+        // Bail out if we unmounted / stopped while the inference was running.
+        if (!runningRef.current) return
+        // Redraw the frame + boxes (same cover transform).
+        ctx.drawImage(video, dx, dy, dw, dh)
         ctx.lineWidth = 4
         for (const d of detections) {
+          // Map detection bbox (in analyzed-image pixels) into canvas coords.
+          const bx = dx + d.bbox[0] * scale
+          const by = dy + d.bbox[1] * scale
+          const bw = d.bbox[2] * scale
+          const bh = d.bbox[3] * scale
           ctx.strokeStyle = '#f87171'
           ctx.fillStyle = '#f87171'
-          ctx.strokeRect(d.bbox[0], d.bbox[1], d.bbox[2], d.bbox[3])
+          ctx.strokeRect(bx, by, bw, bh)
           const conf = confidencePercent(d)
           ctx.font = 'bold 20px sans-serif'
           const labelText = `${d.className} ${conf}%`
           const w = ctx.measureText(labelText).width + 12
-          const labelY = Math.max(d.bbox[1] - 26, 0)
-          ctx.fillRect(d.bbox[0], labelY, w, 24)
+          const labelY = Math.max(by - 26, 0)
+          ctx.fillRect(bx, labelY, w, 24)
           ctx.fillStyle = '#fff'
-          ctx.fillText(labelText, d.bbox[0] + 6, labelY + 17)
+          ctx.fillText(labelText, bx + 6, labelY + 17)
           ctx.fillStyle = '#f87171'
         }
         setBoxes(detections)
@@ -122,6 +149,8 @@ export default function LiveDetectScreen({ language, onBack, onPhotoReady }: Pro
         setTopName(top ? t(getKnowledge(top.className).names, language) : '')
       } catch {
         /* next frame will retry */
+      } finally {
+        busyRef.current = false
       }
     }
 

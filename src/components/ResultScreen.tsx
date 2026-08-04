@@ -39,9 +39,21 @@ export default function ResultScreen({ language, onLanguageChange, knowledge, de
     try {
       if (navigator.share) {
         await navigator.share({ title: 'TriNetra', text })
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(text)
-        alert('Copied to clipboard!')
+      } else {
+        // Robust fallback: copy via a hidden textarea (works on HTTP too).
+        const ta = document.createElement('textarea')
+        ta.value = text
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        try {
+          document.execCommand('copy')
+          alert('Copied to clipboard!')
+        } catch {
+          window.prompt('Copy this text:', text)
+        }
+        document.body.removeChild(ta)
       }
     } catch {
       /* user cancelled — fine */
@@ -118,7 +130,11 @@ export default function ResultScreen({ language, onLanguageChange, knowledge, de
           </div>
 
           {/* Top-Class AI: fine-grained recognition (lazy CLIP) */}
-          <DeepAIPanel photoUrl={photoUrl} className={knowledge.className} language={language} />
+          <DeepAIPanel
+            photoUrl={photoUrl}
+            className={detection?.className ?? knowledge.className}
+            language={language}
+          />
 
           {/* Quiz — test what you learned */}
           <div className="quiz-section">

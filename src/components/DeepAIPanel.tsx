@@ -103,12 +103,19 @@ export default function DeepAIPanel({ photoUrl, className, language }: Props) {
       {(result?.status === 'unavailable' || result?.status === 'error') && (
         <div className="deep-ai-body warn">
           <p className="deep-ai-note">
-            {L(
-              language,
-              'Deep AI needs a moment — check connection and try again. Basic AI still works offline.',
-              'डीप AI को एक पल चाहिए — कनेक्शन जांचें और फिर कोशिश करें। बेसिक AI ऑफलाइन भी काम करता है।',
-              'डीप AI ला क्षणभर द्या — कनेक्शन तपासा आणि पुन्हा प्रयत्न करा. बेसिक AI ऑफलाइनही चालते.',
-            )}
+            {result?.status === 'error'
+              ? L(
+                  language,
+                  'Deep AI could not load right now — check your connection and try again. Basic AI still works offline.',
+                  'डीप AI अभी लोड नहीं हो सका — कनेक्शन जांचें और फिर कोशिश करें। बेसिक AI ऑफलाइन भी काम करता है।',
+                  'डीप AI आत्ता लोड होऊ शकले नाही — कनेक्शन तपासा आणि पुन्हा प्रयत्न करा. बेसिक AI ऑफलाइनही चालते.',
+                )
+              : L(
+                  language,
+                  "Couldn't pin down the exact type — but basic AI already identified it for you.",
+                  'सटीक प्रकार नहीं बता सके — लेकिन बेसिक AI ने पहले ही इसे पहचान लिया है।',
+                  'नेमका प्रकार सांगता आला नाही — पण बेसिक AI ने ते आधीच ओळखले आहे.',
+                )}
           </p>
         </div>
       )}

@@ -4,7 +4,7 @@
  * Lets the user either take a photo with their camera OR upload one
  * from the gallery. The photo is analyzed 100% on-device.
  */
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Camera, ImageUp, ArrowLeft, RotateCcw } from 'lucide-react'
 import type { LanguageCode } from '../types'
 
@@ -22,6 +22,14 @@ export default function CameraScreen({ language, onBack, onPhotoReady }: Props) 
   const [error, setError] = useState('')
 
   const L = (en: string, hi: string, mr: string) => (language === 'mr' ? mr : language === 'hi' ? hi : en)
+
+  /** Always stop the camera stream when the component unmounts. */
+  useEffect(() => {
+    const stream = streamRef.current
+    return () => {
+      stream?.getTracks().forEach((t) => t.stop())
+    }
+  }, [])
 
   /** Turn on the live camera preview. */
   const startCamera = async () => {
@@ -55,7 +63,7 @@ export default function CameraScreen({ language, onBack, onPhotoReady }: Props) 
 
   /** Capture the current camera frame as an image. */
   const capturePhoto = () => {
-    if (!videoRef.current) return
+    if (!videoRef.current || videoRef.current.videoWidth === 0) return
     const video = videoRef.current
     const canvas = document.createElement('canvas')
     canvas.width = video.videoWidth
@@ -69,6 +77,9 @@ export default function CameraScreen({ language, onBack, onPhotoReady }: Props) 
       stopCamera()
       onPhotoReady(img, dataUrl)
     }
+    img.onerror = () => {
+      setError(L('Could not read the captured photo. Please try again.', 'कैप्चर की गई फोटो पढ़ी नहीं जा सकी। कृपया फिर कोशिश करें।', 'कॅप्चर केलेला फोटो वाचता आला नाही. कृपया पुन्हा प्रयत्न करा.'))
+    }
     img.src = dataUrl
   }
 
@@ -79,7 +90,17 @@ export default function CameraScreen({ language, onBack, onPhotoReady }: Props) 
       const dataUrl = reader.result as string
       const img = new Image()
       img.onload = () => onPhotoReady(img, dataUrl)
+      img.onerror = () => {
+        setError(L(
+          'That image could not be read. Please try another photo.',
+          'यह छवि पढ़ी नहीं जा सकी। कृपया दूसरा फोटो चुनें।',
+          'ती प्रतिमा वाचता आली नाही. कृपया दुसरा फोटो निवडा.',
+        ))
+      }
       img.src = dataUrl
+    }
+    reader.onerror = () => {
+      setError(L('Could not open that file. Please try another photo.', 'फ़ाइल नहीं खुल सकी। कृपया दूसरा फोटो चुनें।', 'ती फाईल उघडता आली नाही. कृपया दुसरा फोटो निवडा.'))
     }
     reader.readAsDataURL(file)
   }
