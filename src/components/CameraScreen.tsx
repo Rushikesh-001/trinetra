@@ -5,7 +5,7 @@
  * from the gallery. The photo is analyzed 100% on-device.
  */
 import { useEffect, useRef, useState } from 'react'
-import { Camera, ImageUp, ArrowLeft, RotateCcw } from 'lucide-react'
+import { Camera, ImageUp, ArrowLeft, RotateCcw, ExternalLink } from 'lucide-react'
 import type { LanguageCode } from '../types'
 
 interface Props {
@@ -14,12 +14,29 @@ interface Props {
   onPhotoReady: (image: HTMLImageElement, dataUrl: string) => void
 }
 
+/** Detect if we're inside an in-app browser (WhatsApp/Instagram/Telegram etc.)
+ *  that blocks camera access. These show a "no camera" error even on phones
+ *  that have a perfectly good camera. */
+function isInAppBrowser(): boolean {
+  const ua = navigator.userAgent || ''
+  const inapp = /FBAN|FBAV|Instagram|Line\/|Twitter|Telegram|WhatsApp|MicroMessenger|Snapchat|TikTok|Kakaotalk|DingTalk/i
+  // iOS Safari's WKWebView (in-app browsers) expose this:
+  const wkwebview = /AppleWebKit/.test(ua) && !/Safari/.test(ua)
+  return inapp.test(ua) || wkwebview
+}
+
+/** Is the page running in a secure context (HTTPS)? Camera REQUIRES this. */
+function isSecureContext(): boolean {
+  return typeof window !== 'undefined' && (window.isSecureContext === true || window.location.protocol === 'https:')
+}
+
 export default function CameraScreen({ language, onBack, onPhotoReady }: Props) {
   const fileRef = useRef<HTMLInputElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const [cameraOn, setCameraOn] = useState(false)
   const [error, setError] = useState('')
+  const [starting, setStarting] = useState(false)
 
   const L = (en: string, hi: string, mr: string) => (language === 'mr' ? mr : language === 'hi' ? hi : en)
 
@@ -31,27 +48,71 @@ export default function CameraScreen({ language, onBack, onPhotoReady }: Props) 
     }
   }, [])
 
-  /** Turn on the live camera preview. */
+  /** Auto-open the camera as soon as the screen loads (best mobile UX). */
+  useEffect(() => {
+    startCamera()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  /** Turn on the live camera preview, with graceful fallbacks. */
   const startCamera = async () => {
+    if (starting) return
+    setStarting(true)
+    setError('')
+
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } },
-        audio: false,
-      })
+      // 1) Guard: camera needs a secure (HTTPS) context.
+      if (!isSecureContext() || !navigator.mediaDevices?.getUserMedia) {
+        setError(L(
+          'Camera needs a secure connection (HTTPS) to work. Open this site in Chrome or Safari.',
+          'कैमरे के लिए सुरक्षित कनेक्शन (HTTPS) चाहिए। Chrome या Safari में खोलें।',
+          'कॅमेर्यासाठी सुरक्षित कनेक्शन (HTTPS) आवश्यक आहे. Chrome किंवा Safari मध्ये उघडा.',
+        ))
+        return
+      }
+
+      // 2) Warn if opened inside WhatsApp/Instagram/etc. — they block the camera.
+      if (isInAppBrowser()) {
+        setError(L(
+          'Your browser blocks the camera. Tap ⋮ and choose "Open in Chrome" for the camera to work.',
+          'आपका ब्राउज़र कैमरा ब्लॉक करता है। ⋮ पर टैप करके "Chrome में खोलें" चुनें।',
+          'तुमचा ब्राउझर कॅमेरा ब्लॉक करतो. ⋮ वर टॅप करून "Chrome मध्ये उघडा" निवडा.',
+        ))
+      }
+
+      // 3) Try the ideal back camera, then fall back to any camera.
+      let stream: MediaStream
+      try {
+        stream = await tryAttempt({
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false,
+        })
+      } catch {
+        // Fallback: no facingMode, no resolution preference — works on more devices.
+        stream = await tryAttempt({ video: true, audio: false })
+      }
+
       streamRef.current = stream
       if (videoRef.current) {
         videoRef.current.srcObject = stream
-        await videoRef.current.play()
+        await videoRef.current.play().catch(() => {})
       }
       setCameraOn(true)
       setError('')
     } catch {
       setError(L(
-        'Camera is not available on this device. Please upload a photo instead.',
-        'इस डिवाइस पर कैमरा उपलब्ध नहीं है। कृपया फोटो अपलोड करें।',
-        'या डिव्हाइसवर कॅमेरा उपलब्ध नाही. कृपया फोटो अपलोड करा.',
+        'Camera could not start. Allow camera permission, or upload a photo instead.',
+        'कैमरा शुरू नहीं हो सका। कैमरा अनुमति दें, या फोटो अपलोड करें।',
+        'कॅमेरा सुरू होऊ शकला नाही. कॅमेरा परवानगी द्या, किंवा फोटो अपलोड करा.',
       ))
+    } finally {
+      setStarting(false)
     }
+  }
+
+  /** Wrapper so we can try multiple constraint sets cleanly. */
+  const tryAttempt = (constraints: MediaStreamConstraints): Promise<MediaStream> => {
+    return navigator.mediaDevices.getUserMedia(constraints)
   }
 
   /** Stop the camera stream. */
@@ -141,7 +202,17 @@ export default function CameraScreen({ language, onBack, onPhotoReady }: Props) 
         )}
       </div>
 
-      {error && <p className="error-text">{error}</p>}
+      {error && (
+        <div className="camera-error">
+          <p className="error-text">{error}</p>
+          {isInAppBrowser() && (
+            <p className="camera-error-hint">
+              <ExternalLink size={14} />
+              {L('Tip: Open in Chrome or Safari for the camera to work.', 'टिप: कैमरा चलाने के लिए Chrome या Safari में खोलें।', 'टीप: कॅमेरा चालवण्यासाठी Chrome किंवा Safari मध्ये उघडा.')}
+            </p>
+          )}
+        </div>
+      )}
 
       <div className="camera-actions">
         {cameraOn ? (
@@ -155,8 +226,10 @@ export default function CameraScreen({ language, onBack, onPhotoReady }: Props) 
           </>
         ) : (
           <>
-            <button type="button" className="action-btn primary" onClick={startCamera}>
-              <Camera size={20} /> {L('Open Camera', 'कैमरा खोलें', 'कॅमेरा उघडा')}
+            <button type="button" className="action-btn primary" onClick={startCamera} disabled={starting}>
+              <Camera size={20} /> {starting
+                ? L('Starting…', 'शुरू हो रहा है…', 'सुरू होत आहे…')
+                : L('Open Camera', 'कैमरा खोलें', 'कॅमेरा उघडा')}
             </button>
             <button type="button" className="action-btn" onClick={() => fileRef.current?.click()}>
               <ImageUp size={20} /> {L('Upload Photo', 'फोटो अपलोड करें', 'फोटो अपलोड करा')}

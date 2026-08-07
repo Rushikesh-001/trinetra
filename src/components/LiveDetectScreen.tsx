@@ -42,10 +42,16 @@ export default function LiveDetectScreen({ language, onBack, onPhotoReady }: Pro
 
     const boot = async () => {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } },
-          audio: false,
-        })
+        let stream: MediaStream
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+            audio: false,
+          })
+        } catch {
+          // Fallback: any camera, no fancy constraints — works on more phones.
+          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+        }
         if (cancelled) {
           stream.getTracks().forEach((tr) => tr.stop())
           return

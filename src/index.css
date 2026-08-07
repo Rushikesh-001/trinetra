@@ -1046,6 +1046,26 @@ button {
   color: var(--danger);
   font-size: 14px;
 }
+.camera-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 20px;
+  text-align: center;
+}
+.camera-error-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--accent, #a78bfa);
+  background: rgba(139, 92, 246, 0.12);
+  padding: 6px 12px;
+  border-radius: 10px;
+}
 
 /* ---------- Analyzing screen ---------- */
 .analyzing-screen {
