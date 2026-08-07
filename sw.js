@@ -9,11 +9,11 @@ self.addEventListener('install', (event) => {
   self.skipWaiting()
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll([
-  "./assets/index-Dfbiu7mN.js",
-  "./assets/index-pUZ5tGwU.css",
+  "./assets/index-B0x_8QEf.css",
+  "./assets/index-DI6x5Xv8.js",
   "./assets/ort-wasm-simd-threaded.asyncify-DMmc6YqF.wasm",
-  "./assets/recognition-DTme_i2J.js",
-  "./assets/transformers.web-josGtsua.js",
+  "./assets/recognition-B8meN_0c.js",
+  "./assets/transformers.web-DgzU5rKb.js",
   "./favicon.svg",
   "./flyer.html",
   "./index.html",
