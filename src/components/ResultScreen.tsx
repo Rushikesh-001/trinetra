@@ -5,7 +5,7 @@
  * badge, description, usage guide, safety, fun fact, voice and quiz.
  */
 import { ArrowLeft, Camera, Share2, ShieldAlert, Star, Sparkles } from 'lucide-react'
-import ModelViewer3D from './ModelViewer3D'
+import PartsExplorer from './PartsExplorer'
 import UsageGuide from './UsageGuide'
 import VoiceNarration from './VoiceNarration'
 import LanguageSelector from './LanguageSelector'
@@ -98,16 +98,9 @@ export default function ResultScreen({ language, onLanguageChange, knowledge, de
       </div>
 
       <div className="result-grid">
-        {/* 3D viewer panel */}
-        <div className="panel model-panel">
-          <ModelViewer3D shape={knowledge.shape} color={knowledge.color} />
-          <div className="model-hint">
-            {language === 'mr'
-              ? '🖱️ फिरवण्यासाठी ओढा · ज़ूमसाठी स्क्रोल करा'
-              : language === 'hi'
-                ? '🖱️ घुमाने के लिए खींचें · ज़ूम के लिए स्क्रॉल करें'
-                : '🖱️ Drag to rotate · Scroll to zoom'}
-          </div>
+        {/* Interactive parts explorer panel */}
+        <div className="panel parts-panel">
+          <PartsExplorer knowledge={knowledge} language={language} />
         </div>
 
         {/* Information panel */}

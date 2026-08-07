@@ -64,11 +64,17 @@ def main():
         print("OK: AI Vision panel present")
         page.screenshot(path=r"C:\Users\Rushikesh\trinetra\tests\4b_ai_vision.png")
 
-        # 5. Check the 3D canvas rendered
-        time.sleep(2)
-        page.wait_for_selector("canvas", timeout=20000)
-        print("OK: 3D canvas present")
-        page.screenshot(path=r"C:\Users\Rushikesh\trinetra\tests\5_result_3d.png")
+        # 5. Check the Parts Explorer diagram rendered with hotspots
+        time.sleep(1)
+        page.wait_for_selector(".parts-explorer", timeout=20000)
+        page.wait_for_selector(".part-dot", timeout=10000)
+        dot_count = page.locator(".part-dot").count()
+        assert dot_count >= 1, "Parts Explorer should have at least 1 hotspot"
+        # Tap a part -> callout opens with info
+        page.click(".part-dot >> nth=0")
+        page.wait_for_selector(".parts-callout.open", timeout=10000)
+        print(f"OK: Parts Explorer present with {dot_count} hotspots, callout opens on tap")
+        page.screenshot(path=r"C:\Users\Rushikesh\trinetra\tests\5_result_parts.png")
 
         # 6. Usage guide navigation
         page.wait_for_selector(".usage-guide", timeout=10000)

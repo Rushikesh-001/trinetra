@@ -36,11 +36,10 @@ def main():
         name = page.inner_text(".object-name")
         print(f"OK: Live result screen reached - detected: {name.encode('ascii','replace').decode()}")
 
-        # 3D canvas present (WebGL fallback OR canvas — either means no white screen)
-        page.wait_for_selector(".model-panel", timeout=10000)
-        has3d = page.locator("canvas").count() > 0
-        hasFallback = page.locator(".fallback-3d").count() > 0
-        print(f"OK: Model panel present (canvas={has3d}, fallback={hasFallback})")
+        # Parts Explorer present (diagram + hotspots)
+        page.wait_for_selector(".parts-explorer", timeout=10000)
+        parts = page.locator(".part-dot").count()
+        print(f"OK: Parts Explorer present ({parts} hotspots)")
 
         # Quiz on result screen
         page.wait_for_selector(".quiz", timeout=10000)

@@ -20,8 +20,8 @@ export interface LocalizedText {
 }
 
 /**
- * Which procedural 3D shape to build for an object.
- * modelBuilder.ts maps each shape name to a real Three.js construction.
+ * Which procedural 3D shape to build.
+ * ObjectDiagram.tsx maps each shape name to a real SVG illustration.
  * 'generic' is the safe fallback so the app NEVER crashes.
  */
 export type ModelShape =
@@ -31,6 +31,19 @@ export type ModelShape =
   | 'car' | 'bicycle' | 'dog' | 'cat' | 'bird' | 'person' | 'frisbee'
   | 'ball' | 'kite' | 'vase' | 'toothbrush' | 'teddy' | 'couch' | 'bed'
   | 'table' | 'suitcase' | 'handbag' | 'generic'
+
+/** A single labelled part of an object (used by the Parts Explorer diagram). */
+export interface ObjectPart {
+  /** Unique id used for React keys and callouts, e.g. "head" */
+  id: string
+  /** The part's name in each language, e.g. { en: 'Head', hi: 'सिर', mr: 'डोके' } */
+  name: LocalizedText
+  /** Short description of this part, in each language */
+  desc: LocalizedText
+  /** Hotspot position on the diagram, as percentages 0..100 (x = left, y = top) */
+  x: number
+  y: number
+}
 
 /**
  * Everything TriNetra knows about ONE object:
@@ -55,6 +68,8 @@ export interface ObjectKnowledge {
   color: string
   /** Which procedural 3D shape to build */
   shape: ModelShape
+  /** Interactive parts diagram (optional — falls back to a generic diagram) */
+  parts?: ObjectPart[]
 }
 
 /** A single object found by the AI in the photo */
